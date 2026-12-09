@@ -1,0 +1,75 @@
+{
+    "users": [
+        {
+            "Username": "1",
+            "Password": "1",
+            "Application": "Sagar",
+            "HWID": null,
+            "Status": "Active",
+            "CreatedAt": "2026-02-17",
+            "Expiry": "03-01-2026"
+        },
+        {
+            "Username": "11",
+            "Password": "1",
+            "Application": "Golu",
+            "HWID": "BFEBFBFF000306A9",
+            "Status": "Active",
+            "CreatedAt": "2026-02-17",
+            "Expiry": "02-28-2026"
+        },
+        {
+            "Username": "SA",
+            "Password": "1",
+            "Application": "Sagar",
+            "HWID": null,
+            "Status": "Paused",
+            "CreatedAt": "2026-02-17",
+            "Expiry": "03-01-2026"
+        },
+        {
+            "Username": "111",
+            "Password": "1",
+            "Application": "Shubh",
+            "HWID": "BFEBFBFF000306A9",
+            "Status": "Active",
+            "CreatedAt": "2026-02-17",
+            "Expiry": "02-28-2026"
+        }
+    ],
+    "applications": [
+        {
+            "Name": "Sagar",
+            "Version": "1.0",
+            "Description": "No description",
+            "CreatedAt": "2026-02-17",
+            "Status": "Active",
+            "API_KEY": "ems_eZKgR88XUlB4Z3KdoSSKv4r55qTEk8NK"
+        },
+        {
+            "Name": "Golu",
+            "Version": "1.0",
+            "Description": "Wow",
+            "CreatedAt": "2026-02-17",
+            "Status": "Active",
+            "API_KEY": "ems_yNwV4FoIpO5Y8n2yNLXhLILt6341rSz0"
+        },
+        {
+            "Name": "Shubh",
+            "Version": "1",
+            "Description": "1",
+            "CreatedAt": "2026-02-17",
+            "Status": "Active",
+            "API_KEY": "ems_kTqzJlSyqKNf0m6lBUxpdcUcj2i6Uihi"
+        }
+    ],
+    "messages": {
+        "login_success": "Login successful! Welcome back.",
+        "wrong_password": "Incorrect password. Please try again.",
+        "wrong_username": "Username not found. Please check and try again.",
+        "user_paused": "Your account has been paused. Contact support.",
+        "hwid_mismatch": "Hardware ID mismatch. Unauthorized device.",
+        "user_not_found": "No account found with the provided credentials.",
+        "wrong_application": "This application is not authorized or does not exist."
+    }
+}
