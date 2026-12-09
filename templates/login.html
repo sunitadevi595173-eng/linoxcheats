@@ -3,24 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Login — Linox Sagar</title>
+  <title>Linox Sagar — Secure License Key Authentication</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
+    :root {
+      --red: #ff3333;
+      --red-soft: rgba(255, 51, 51, 0.12);
+      --card: rgba(20, 0, 0, 0.6);
+      --border: rgba(255, 255, 255, 0.08);
+      --muted: rgba(255, 255, 255, 0.6);
+    }
+
     body {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: #050000;
       color: #fff;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      position: relative;
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
     body::before {
@@ -34,20 +37,619 @@
       z-index: 0;
     }
 
-    .login-card {
+    /* ===== Navbar ===== */
+    nav {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1.4rem;
+      max-width: 1100px;
+      margin: 1.1rem auto 0;
+      width: calc(100% - 2.5rem);
+      background: rgba(20, 0, 0, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-text span { color: var(--red); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      white-space: nowrap;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    .nav-links a.active {
+      color: #fff;
+      border-bottom-color: var(--red);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .icon-btn svg { width: 16px; height: 16px; }
+
+    main { position: relative; z-index: 5; }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.35s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 4rem 1.8rem 5rem;
+    }
+
+    .eyebrow {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 4.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 0.55rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-sub {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.98rem;
+      margin-bottom: 2.5rem;
+      max-width: 620px;
+      line-height: 1.6;
+    }
+
+    .center { text-align: center; }
+    .center .section-sub { margin-left: auto; margin-right: auto; }
+
+    /* ===== Home / Hero ===== */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 110px);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 70% at 72% 38%, rgba(140, 0, 0, 0.55) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 78% 48%, rgba(200, 20, 0, 0.25) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-content {
       position: relative;
       z-index: 10;
+      display: flex;
+      align-items: center;
+      max-width: 1380px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 3rem 3.5rem;
+      gap: 1rem;
+    }
+
+    .hero-text {
+      flex: 0 0 48%;
+      max-width: 520px;
+      padding-bottom: 2rem;
+    }
+
+    .main-title {
+      font-size: clamp(4rem, 8.5vw, 6.2rem);
+      font-weight: 800;
+      letter-spacing: -2.5px;
+      line-height: 0.95;
+      background: linear-gradient(180deg, #ffffff 25%, #b8b8b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.35rem;
+    }
+
+    .subtitle {
+      font-size: 1.32rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.2px;
+    }
+
+    .subtitle .highlight { color: var(--red); }
+
+    .tagline {
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.52);
+      margin-bottom: 2.1rem;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #fff;
+      color: #111;
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 0.72rem 0.55rem 0.72rem 1.45rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-primary .arrow {
+      width: 30px;
+      height: 30px;
+      background: #111;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary .arrow svg {
+      width: 13px;
+      height: 13px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2.5;
+    }
+
+    .link-secondary {
+      color: rgba(255, 255, 255, 0.65);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .link-secondary:hover { color: #fff; }
+
+    .hero-visual {
+      flex: 1;
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      height: 560px;
+      min-width: 0;
+      z-index: 5;
+    }
+
+    .hero-visual img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.55));
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* ===== Product ===== */
+    .product-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .product-name {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .product-name span { color: var(--red); }
+
+    .product-lead {
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 1.02rem;
+      line-height: 1.7;
+      max-width: 680px;
+      margin-bottom: 2.8rem;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem 1.3rem;
+    }
+
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--red-soft);
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .feature-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .feature h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .feature p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .pricing-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1.4rem;
+      letter-spacing: -0.5px;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.1rem;
+      align-items: stretch;
+    }
+
+    .plan {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .plan:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .plan.featured {
+      border-color: rgba(255, 51, 51, 0.55);
+      background: linear-gradient(180deg, rgba(90, 0, 0, 0.55), rgba(20, 0, 0, 0.7));
+      box-shadow: 0 0 40px rgba(255, 30, 30, 0.15);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--red);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 0.9rem;
+    }
+
+    .plan-price {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1;
+    }
+
+    .plan-price small {
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
+
+    .plan-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0.6rem 0 1.4rem;
+      min-height: 1.2rem;
+    }
+
+    .plan ul {
+      list-style: none;
+      margin-bottom: 1.8rem;
+      flex: 1;
+    }
+
+    .plan li {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 0.45rem 0;
+      padding-left: 1.4rem;
+      position: relative;
+    }
+
+    .plan li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.9rem;
+      width: 8px;
+      height: 4px;
+      border-left: 2px solid var(--red);
+      border-bottom: 2px solid var(--red);
+      transform: rotate(-45deg);
+    }
+
+    .plan-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 0.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .plan-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .plan.featured .plan-btn {
+      background: #fff;
+      color: #111;
+      border-color: #fff;
+    }
+
+    .plan.featured .plan-btn:hover {
+      background: #f0f0f0;
+    }
+
+    /* ===== About ===== */
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .about-name {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    .about-name span { color: var(--red); }
+
+    .about-card p {
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.97rem;
+      line-height: 1.7;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .about-tags span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.4rem 0.9rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 51, 51, 0.4);
+      background: rgba(255, 51, 51, 0.08);
+      color: #ff5555;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 0.8rem;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .faq-item[open] { border-color: rgba(255, 51, 51, 0.45); }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.1rem 1.3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      transition: color 0.2s;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: '+';
+      font-size: 1.4rem;
+      color: var(--red);
+      line-height: 1;
+      transition: transform 0.2s;
+    }
+
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+
+    .faq-item summary:hover { color: #ff5555; }
+
+    .faq-item p {
+      padding: 0 1.3rem 1.2rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    /* ===== Login Modal ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
       width: 100%;
       max-width: 400px;
       background: linear-gradient(180deg, #2a0000 0%, #120000 60%);
       border: 1px solid rgba(255, 51, 51, 0.25);
       border-radius: 22px;
-      padding: 2.4rem 2rem 2rem;
+      padding: 2.2rem 2rem 1.6rem;
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 60px rgba(255, 30, 30, 0.12);
+      position: relative;
       overflow: hidden;
     }
 
-    .login-card::before {
+    .modal::before {
       content: '';
       position: absolute;
       top: -80px;
@@ -59,20 +661,21 @@
       pointer-events: none;
     }
 
-    .icon {
+    .modal-icon {
+      position: relative;
       width: 52px;
       height: 52px;
       border-radius: 16px;
-      background: rgba(255, 51, 51, 0.12);
+      background: var(--red-soft);
       border: 1px solid rgba(255, 51, 51, 0.4);
-      color: #ff3333;
+      color: var(--red);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 1.2rem;
+      margin: 0 auto 1rem;
     }
 
-    .icon svg {
+    .modal-icon svg {
       width: 24px;
       height: 24px;
       fill: none;
@@ -82,21 +685,109 @@
       stroke-linejoin: round;
     }
 
-    h1 {
+    .modal-head {
+      position: relative;
       text-align: center;
-      font-size: 1.5rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .modal-head h2 {
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-head p.modal-sub {
+      margin-bottom: 0;
+    }
+
+    .modal .field {
+      position: relative;
+    }
+
+    .modal .toggle-pass {
+      position: absolute;
+      right: 0.7rem;
+      top: 50%;
+      transform: translateY(-40%);
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      padding: 0.3rem;
+      font-size: 0.8rem;
+      font-family: inherit;
+      font-weight: 600;
+    }
+
+    .modal .toggle-pass:hover { color: #fff; }
+
+    .modal input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      padding: 0;
+      margin: 0;
+      background: none;
+      border: none;
+      accent-color: #ff3333;
+    }
+
+    .modal .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      margin: -0.3rem 0 1rem;
+    }
+
+    .modal .meta-row label.remember {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+    }
+
+    .modal .meta-row a {
+      color: var(--red);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .modal .meta-row a:hover { text-decoration: underline; }
+
+    .modal .modal-footer {
+      margin-top: 1.2rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .modal .modal-footer svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    .modal h2 {
+      font-size: 1.4rem;
       font-weight: 700;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
 
-    .subtitle {
-      text-align: center;
-      font-size: 0.9rem;
+    .modal p.modal-sub {
+      font-size: 0.88rem;
       color: rgba(255, 255, 255, 0.55);
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.4rem;
     }
 
-    label {
+    .modal label {
       display: block;
       font-size: 0.82rem;
       font-weight: 600;
@@ -104,10 +795,10 @@
       color: rgba(255, 255, 255, 0.85);
     }
 
-    input {
+    .modal input {
       width: 100%;
-      padding: 0.75rem 0.95rem;
-      margin-bottom: 1.1rem;
+      padding: 0.7rem 0.9rem;
+      margin-bottom: 1rem;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 10px;
@@ -118,48 +809,18 @@
       transition: border-color 0.2s;
     }
 
-    input:focus {
-      border-color: #ff3333;
-    }
+    .modal input:focus { border-color: var(--red); }
 
-    input::placeholder {
-      color: rgba(255, 255, 255, 0.35);
-    }
-
-    .field {
-      position: relative;
-    }
-
-    .toggle-pass {
-      position: absolute;
-      right: 0.8rem;
-      top: 50%;
-      transform: translateY(-55%);
-      background: none;
-      border: none;
-      color: rgba(255, 255, 255, 0.5);
-      cursor: pointer;
-      font-size: 0.8rem;
-      font-weight: 600;
-      font-family: inherit;
-      padding: 0.2rem;
-    }
-
-    .toggle-pass:hover {
-      color: #fff;
-    }
-
-    .error {
+    .modal .error {
       color: #ff5555;
-      font-size: 0.85rem;
-      min-height: 1.2rem;
-      margin-bottom: 0.8rem;
-      text-align: center;
+      font-size: 0.82rem;
+      min-height: 1.1rem;
+      margin-bottom: 0.6rem;
     }
 
-    .submit-btn {
+    .modal .submit-btn {
       width: 100%;
-      padding: 0.85rem;
+      padding: 0.8rem;
       border: none;
       border-radius: 50px;
       background: #fff;
@@ -168,112 +829,411 @@
       font-weight: 600;
       font-size: 0.95rem;
       cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s;
     }
 
-    .submit-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    .modal .submit-btn:hover { transform: translateY(-1px); }
+
+    .modal .close-btn {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.9rem;
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
     }
 
-    .footer {
-      margin-top: 1.5rem;
-      text-align: center;
-      font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
+    .modal .close-btn:hover { color: #fff; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1024px) {
+      .hero-content { padding: 0 1.8rem 3rem; }
+      .hero-visual { height: 480px; }
     }
 
-    .footer svg {
-      width: 12px;
-      height: 12px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
+    @media (max-width: 900px) {
+      .nav-links { gap: 1.1rem; }
+      .nav-links a { font-size: 0.82rem; }
     }
 
-    .back-link {
-      display: block;
-      text-align: center;
-      margin-top: 1.2rem;
-      color: rgba(255, 255, 255, 0.5);
-      font-size: 0.85rem;
-      text-decoration: none;
+    @media (max-width: 760px) {
+      nav {
+        flex-wrap: wrap;
+        padding: 0.65rem 1rem;
+        width: calc(100% - 1.5rem);
+        margin-top: 0.8rem;
+        border-radius: 24px;
+      }
+
+      .nav-links {
+        position: static;
+        transform: none;
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+        padding-top: 0.4rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .hero { min-height: auto; }
+
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 1.5rem;
+      }
+
+      .hero-text {
+        flex: none;
+        max-width: 100%;
+        padding-bottom: 0.5rem;
+      }
+
+      .cta-row { justify-content: center; }
+
+      .hero-visual {
+        height: 400px;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .hero-visual img { max-height: 380px; }
     }
 
-    .back-link:hover {
-      color: #ff5555;
+    @media (max-width: 520px) {
+      .main-title { font-size: 3.4rem; }
+      .subtitle { font-size: 1.15rem; }
+      .hero-visual { height: 320px; }
+      .hero-visual img { max-height: 310px; }
+      .btn-primary { padding: 0.65rem 0.5rem 0.65rem 1.25rem; font-size: 0.9rem; }
+      .section { padding: 3rem 1.2rem 4rem; }
+      .product-name { font-size: 1.8rem; }
     }
   </style>
 </head>
 <body>
 
-  <div class="login-card">
-    <div class="icon">
-      <svg viewBox="0 0 24 24">
-        <rect x="5" y="11" width="14" height="10" rx="2"/>
-        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-      </svg>
+  <!-- Navbar -->
+  <nav>
+    <a href="#home" class="logo">
+      <div class="logo-text">Linox<span>Sagar</span></div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#home" data-view="home">Home</a></li>
+      <li><a href="#product" data-view="product">Product</a></li>
+      <li><a href="#about" data-view="about">About</a></li>
+      <li><a href="#faq" data-view="faq">FAQ</a></li>
+      <li><a href="https://discord.gg/linox-cheats-992392075616202752" target="_blank" rel="noopener noreferrer">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="icon-btn" aria-label="Currency">$</button>
+      <button class="icon-btn" id="accountBtn" aria-label="Admin login">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+      </button>
     </div>
+  </nav>
 
-    <h1>Admin Login</h1>
-    <p class="subtitle">Sign in to access the admin panel</p>
+  <main>
 
-    <!-- Important: action="/login"  (localhost mat likho) -->
-    <form method="POST" action="/login" autocomplete="on">
-      <label for="username">Username</label>
-      <input 
-        type="text" 
-        id="username" 
-        name="username" 
-        placeholder="Enter username" 
-        required 
-        autocomplete="username"
-      />
+    <!-- ===== HOME ===== -->
+    <section class="view" id="view-home">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-text">
+            <div class="eyebrow">Welcome</div>
+            <h1 class="main-title">Linox Sagar</h1>
+            <p class="subtitle">Secure license keys, <span class="highlight">delivered safely</span></p>
+            <p class="tagline">dev — Cristiano-X</p>
 
-      <label for="password">Password</label>
-      <div class="field">
-        <input 
-          type="password" 
-          id="password" 
-          name="password" 
-          placeholder="Enter password" 
-          required 
-          autocomplete="current-password"
-        />
-        <button type="button" class="toggle-pass" id="togglePass">Show</button>
+            <div class="cta-row">
+              <a href="#product" class="btn-primary">
+                View Plans
+                <span class="arrow">
+                  <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+                </span>
+              </a>
+              <a href="#faq" class="link-secondary">Read the FAQ</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img
+              src="https://blazexiters.in/hero/blaze-character.png?v=pictures"
+              alt="Linox Sagar characters"
+              draggable="false"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRODUCT ===== -->
+    <section class="view" id="view-product">
+      <div class="section">
+        <div class="product-head">
+          <div>
+            <div class="eyebrow">Our Product</div>
+            <h2 class="product-name">Linox <span>Key Auth</span></h2>
+          </div>
+        </div>
+
+        <p class="product-lead">
+          Linox Key Auth is a license key authentication system and a reliable alternative to
+          traditional key auth websites. Generate, verify and manage license keys for your own
+          applications from one secure place, with no outside services required.
+        </p>
+
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <h3>Secure Verification</h3>
+            <p>Every license key is checked on the server side before access is granted.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            </div>
+            <h3>Instant Delivery</h3>
+            <p>Keys are delivered quickly once your purchase is confirmed.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            </div>
+            <h3>Easy Management</h3>
+            <p>Create, revoke and monitor your keys without touching complicated setups.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>
+            </div>
+            <h3>Flexible Plans</h3>
+            <p>Choose monthly, yearly or lifetime access, whatever suits your needs.</p>
+          </div>
+        </div>
+
+        <h3 class="pricing-title">Pricing</h3>
+        <div class="pricing">
+          <div class="plan">
+            <div class="plan-name">Monthly</div>
+            <div class="plan-price">$10 <small>/ month</small></div>
+            <div class="plan-note">Billed every month</div>
+            <ul>
+              <li>Full access to Linox Key Auth</li>
+              <li>Secure key verification</li>
+              <li>Support on Discord</li>
+            </ul>
+            <a class="plan-btn" href="https://discord.gg/linox-cheats-992392075616202752" target="_blank" rel="noopener noreferrer">Buy Monthly</a>
+          </div>
+
+          <div class="plan featured">
+            <div class="plan-badge">Most Popular</div>
+            <div class="plan-name">Yearly</div>
+            <div class="plan-price">$50 <small>/ year</small></div>
+            <div class="plan-note">Save compared to monthly</div>
+            <ul>
+              <li>Everything in Monthly</li>
+              <li>Priority support on Discord</li>
+              <li>Best value for regular use</li>
+            </ul>
+            <a class="plan-btn" href="https://discord.gg/linox-cheats-992392075616202752" target="_blank" rel="noopener noreferrer">Buy Yearly</a>
+          </div>
+
+          <div class="plan">
+            <div class="plan-name">Lifetime</div>
+            <div class="plan-price">$100 <small>one-time</small></div>
+            <div class="plan-note">Pay once, use forever</div>
+            <ul>
+              <li>Everything in Yearly</li>
+              <li>All future updates included</li>
+              <li>No recurring payments</li>
+            </ul>
+            <a class="plan-btn" href="https://discord.gg/linox-cheats-992392075616202752" target="_blank" rel="noopener noreferrer">Buy Lifetime</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="view" id="view-about">
+      <div class="section">
+        <div class="center">
+          <div class="eyebrow">About Me</div>
+          <h2 class="section-title">Who's Behind Linox Sagar</h2>
+          <p class="section-sub">The person building the tools behind the project.</p>
+        </div>
+
+        <div class="about-card">
+          <div class="about-name">I'm <span>Soham</span></div>
+          <p>I'm a reverse engineer who enjoys digging into how software works under the hood. Breaking things down, understanding their logic, and building something better from that knowledge is what drives my work.</p>
+          <p>Outside of coding and research, I'm a gamer. I play games regularly, and that passion keeps me curious about how systems are designed, how they can be improved, and how they can be kept secure.</p>
+          <div class="about-tags">
+            <span>Reverse Engineering</span>
+            <span>Security Research</span>
+            <span>Gaming</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="view" id="view-faq">
+      <div class="section">
+        <div class="center">
+          <div class="eyebrow">Got Questions?</div>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-sub">Everything you need to know before you get started.</p>
+        </div>
+
+        <div class="faq-list">
+          **Summary:**
+What is Linox Key Auth?
+            <p>Linox Key Auth is a license key authentication system. It lets you generate, verify and manage license keys for your applications, as a reliable alternative to key auth websites.</p>
+
+          **Summary:**
+How do I receive my product after purchase?
+            <p>Once your payment is confirmed, your access is delivered through our secure system. Reach out on Discord if you need help getting set up.</p>
+
+          **Summary:**
+What plans are available?
+            <p>We offer Monthly at $10, Yearly at $50, and Lifetime at $100 as a one-time payment. You can pick whichever suits your needs on the Product page.</p>
+
+          **Summary:**
+Which payment methods do you accept?
+            <p>Payment options are shared when you purchase. If you have trouble completing a payment, reach out to our support team on Discord.</p>
+
+          **Summary:**
+Is my data safe with you?
+            <p>We take security seriously. Your account information is handled with care and is never shared with third parties without your consent.</p>
+
+          **Summary:**
+Do you offer refunds?
+            <p>Refund eligibility depends on the plan and its delivery status. Please contact our support team for help with any refund request.</p>
+
+          **Summary:**
+How can I contact support?
+            <p>The fastest way to reach us is through our Discord server. Click the Contact link in the navigation bar to join.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Login Popup -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="close-btn" id="closeModal" aria-label="Close">&times;</button>
+
+      <div class="modal-head">
+        <div class="modal-icon">
+          <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </div>
+        <h2 id="loginTitle">Admin Login</h2>
+        <p class="modal-sub">Sign in to access the admin panel</p>
       </div>
 
-      <!-- Flask se error aaye to yahan dikhega -->
-      <div class="error" id="errorMsg">
-        {% if error %}{{ error }}{% endif %}
+      <!-- FIXED: action="/login" -->
+      <form id="loginForm" action="/login" method="POST" autocomplete="on">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username" autocomplete="username" required />
+
+        <label for="password">Password</label>
+        <div class="field">
+          <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required />
+          <button type="button" class="toggle-pass" id="togglePass" aria-label="Show password">Show</button>
+        </div>
+
+        <div class="meta-row">
+          <label class="remember"><input type="checkbox" id="remember" /> Remember me</label>
+          <a href="#" id="forgotLink">Forgot password?</a>
+        </div>
+
+        <div class="error" id="loginError"></div>
+        <button type="submit" class="submit-btn">Sign In</button>
+      </form>
+
+      <div class="modal-footer">
+        <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Secured admin access
       </div>
-
-      <button type="submit" class="submit-btn">Sign In</button>
-    </form>
-
-    <div class="footer">
-      <svg viewBox="0 0 24 24">
-        <rect x="5" y="11" width="14" height="10" rx="2"/>
-        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-      </svg>
-      Secured admin access
     </div>
-
-    <a href="/" class="back-link">← Back to Home</a>
   </div>
 
   <script>
-    const passInput = document.getElementById('password');
-    const toggleBtn = document.getElementById('togglePass');
+    /* ----- Page routing ----- */
+    const VIEWS = ['home', 'product', 'about', 'faq'];
 
-    toggleBtn.addEventListener('click', () => {
-      const isHidden = passInput.type === 'password';
-      passInput.type = isHidden ? 'text' : 'password';
-      toggleBtn.textContent = isHidden ? 'Hide' : 'Show';
+    function showView() {
+      let id = location.hash.replace('#', '') || 'home';
+      if (!VIEWS.includes(id)) id = 'home';
+
+      document.querySelectorAll('.view').forEach(v => {
+        v.classList.toggle('active', v.id === 'view-' + id);
+      });
+      document.querySelectorAll('.nav-links a[data-view]').forEach(a => {
+        a.classList.toggle('active', a.dataset.view === id);
+      });
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener('hashchange', showView);
+    showView();
+
+    /* ----- Admin login popup ----- */
+    const passInput = document.getElementById('password');
+    const togglePass = document.getElementById('togglePass');
+    const modal = document.getElementById('loginModal');
+    const openBtn = document.getElementById('accountBtn');
+    const closeBtn = document.getElementById('closeModal');
+    const form = document.getElementById('loginForm');
+    const errorEl = document.getElementById('loginError');
+
+    togglePass.addEventListener('click', () => {
+      const show = passInput.type === 'password';
+      passInput.type = show ? 'text' : 'password';
+      togglePass.textContent = show ? 'Hide' : 'Show';
+      togglePass.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+
+    document.getElementById('forgotLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      errorEl.textContent = 'Please contact the admin on Discord to reset your password.';
+    });
+
+    function openModal() {
+      modal.classList.add('open');
+      document.getElementById('username').focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      errorEl.textContent = '';
+      form.reset();
+      passInput.type = 'password';
+      togglePass.textContent = 'Show';
+    }
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
     });
   </script>
 </body>
