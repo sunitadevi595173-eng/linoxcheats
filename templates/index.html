@@ -2134,4 +2134,2553 @@
     }
     .lic-ref-item:hover {
       background: rgba(220, 38, 38,0.1);
-      border-color: rgba(... (96 KB left)
+      border-color: rgba(220, 38, 38,0.3);
+    }
+    .lic-ref-method {
+      font-family: 'Consolas', 'Fira Code', monospace;
+      font-size: 13px;
+      color: #fca5a5;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .lic-ref-desc {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      line-height: 1.5;
+    }
+    /* ── API Key Eye Button ─────────────────────────────── */
+    .app-api-eye-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 4px 6px;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+      flex-shrink: 0;
+    }
+    .app-api-eye-btn:hover { opacity: 1; }
+
+    .app-api-live-dot {
+      display: inline-block;
+      width: 6px; height: 6px;
+      background: #10b981;
+      border-radius: 50%;
+      margin-left: 6px;
+      vertical-align: middle;
+      animation: pulse-dot 2s infinite;
+    }
+
+    /* ── API Key Reveal Modal ───────────────────────────── */
+    .apikey-warn-banner {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: rgba(245,158,11,0.08);
+      border: 1px solid rgba(245,158,11,0.25);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+    .apikey-reveal-box {
+      background: rgba(10, 10, 10,0.9);
+      border: 1px solid rgba(16,185,129,0.3);
+      border-radius: 12px;
+      padding: 16px 18px;
+      word-break: break-all;
+      position: relative;
+    }
+    .apikey-reveal-code {
+      font-family: 'Consolas','Fira Code',monospace;
+      font-size: 13px;
+      color: #34d399;
+      letter-spacing: 0.5px;
+      line-height: 1.7;
+    }
+    .apikey-copy-full-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 4px 18px rgba(220, 38, 38,0.4);
+      font-family: inherit;
+    }
+    .apikey-copy-full-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(220, 38, 38,0.55);
+    }
+
+    /* ── Download Card ─────────────────────────────────── */
+    .lic-download-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: linear-gradient(135deg, rgba(220, 38, 38,0.08) 0%, rgba(153, 27, 27,0.06) 100%);
+      border: 1px solid rgba(220, 38, 38,0.3);
+      border-radius: 18px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .lic-download-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(220, 38, 38,0.05) 100%);
+      pointer-events: none;
+    }
+    .lic-download-card:hover {
+      border-color: rgba(220, 38, 38,0.55);
+      box-shadow: 0 6px 28px rgba(220, 38, 38,0.18);
+    }
+    .lic-download-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex: 1;
+      min-width: 0;
+    }
+    .lic-download-file-icon {
+      width: 58px;
+      height: 68px;
+      background: linear-gradient(160deg, #1f1f1f 0%, #141414 100%);
+      border: 1px solid rgba(220, 38, 38,0.35);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .lic-download-file-icon::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 14px; height: 14px;
+      background: var(--bg-secondary);
+      border-left: 1px solid rgba(220, 38, 38,0.35);
+      border-bottom: 1px solid rgba(220, 38, 38,0.35);
+      border-radius: 0 8px 0 6px;
+      clip-path: polygon(0 0, 100% 100%, 0 100%);
+    }
+    .lic-file-ext {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #ef4444, #f87171);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-family: 'Consolas', monospace;
+    }
+    .lic-download-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .lic-download-filename {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      font-family: 'Consolas', 'Fira Code', monospace;
+    }
+    .lic-download-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .lic-download-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      background: rgba(220, 38, 38,0.15);
+      border: 1px solid rgba(220, 38, 38,0.3);
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fca5a5;
+      letter-spacing: 0.4px;
+    }
+    .lic-download-size {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+    .lic-download-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .lic-download-desc code {
+      background: rgba(220, 38, 38,0.15);
+      color: #fca5a5;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: 'Consolas', monospace;
+    }
+
+    /* Download Button */
+    .lic-download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      color: #fff;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 18px rgba(220, 38, 38,0.45);
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .lic-download-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+      transition: left 0.4s;
+    }
+    .lic-download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(220, 38, 38,0.6);
+    }
+    .lic-download-btn:hover::before {
+      left: 100%;
+    }
+    .lic-download-btn:active {
+      transform: translateY(0);
+    }
+    .lic-dl-icon {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+    }
+  </style>
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Custom Confirm Modal -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+      <div class="confirm-icon-wrap" id="confirmIcon">❓</div>
+      <div class="confirm-title" id="confirmTitle">Are you sure?</div>
+      <div class="confirm-message" id="confirmMessage"></div>
+      <div class="confirm-actions">
+        <button class="confirm-cancel-btn" onclick="confirmResolve(false)">Cancel</button>
+        <button class="confirm-ok-btn danger" id="confirmOkBtn" onclick="confirmResolve(true)">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background -->
+  <div class="background-wrapper">
+    <div class="gradient-bg"></div>
+    <div class="grid-bg"></div>
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo-container">
+      <a href="/" class="logo">
+        <div class="logo-icon">🔐</div>
+        <span class="logo-text">HydraAuth</span>
+      </a>
+    </div>
+
+    <nav class="nav-menu">
+      <div class="nav-section">
+        <div class="nav-section-title">MAIN</div>
+        <a href="#" class="nav-item active" onclick="showDashboard(); return false;">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showUsersTab(); return false;">
+          <span class="nav-icon">👥</span>
+          <span>Users</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">💬</span>
+          <span>Messages</span>
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">MANAGEMENT</div>
+        <a href="#" class="nav-item" onclick="showApplicationsTab(); return false;">
+          <span class="nav-icon">📱</span>
+          <span>Applications</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showLicenseTab(); return false;">
+          <span class="nav-icon">🔑</span>
+          <span>License Keys</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSettingsTab(); return false;">
+          <span class="nav-icon">⚙️</span>
+          <span>Settings</span>
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">ANALYTICS</div>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">📈</span>
+          <span>Reports</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">📉</span>
+          <span>Analytics</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="user-section">
+      <div class="user-info">
+        <div class="user-avatar">SA</div>
+        <div class="user-details">
+          <div class="user-name">Sagar</div>
+          <div class="user-role">Administrator</div>
+        </div>
+      </div>
+      <a href="/logout" class="logout-btn">
+        <span>🚪</span>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Mobile Menu Toggle -->
+  <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <div class="breadcrumb">
+            <a href="#" class="breadcrumb-item">Home</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-item">Dashboard</span>
+          </div>
+          <h1 class="page-title">Dashboard Overview</h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary">
+            <span>📥</span>
+            <span>Export</span>
+          </button>
+          <button class="btn btn-primary" onclick="openAddUserModal()">
+            <span>➕</span>
+            <span>Add User</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-header">
+          <div>
+            <div class="stat-label">Total Users</div>
+            <div class="stat-value" id="totalUsers">0</div>
+            <div class="stat-change positive">
+              <span>↑</span>
+              <span>12.5% from last month</span>
+            </div>
+          </div>
+          <div class="stat-icon blue">👥</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <div>
+            <div class="stat-label">Active Users</div>
+            <div class="stat-value" id="activeUsers">0</div>
+            <div class="stat-change positive">
+              <span>↑</span>
+              <span>8.2% from last month</span>
+            </div>
+          </div>
+          <div class="stat-icon green">✓</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <div>
+            <div class="stat-label">Paused</div>
+            <div class="stat-value" id="pausedUsers">0</div>
+            <div class="stat-change negative">
+              <span>↓</span>
+              <span>3.1% from last month</span>
+            </div>
+          </div>
+          <div class="stat-icon yellow">⏱️</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <div>
+            <div class="stat-label">Applications</div>
+            <div class="stat-value" id="totalApps">0</div>
+            <div class="stat-change positive">
+              <span>↑</span>
+              <span>23.4% from last month</span>
+            </div>
+          </div>
+          <div class="stat-icon purple">📱</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Grid -->
+    <div class="dashboard-grid">
+      <!-- Recent Users Table -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Recent Users</h2>
+          <a href="#" class="card-action" onclick="showUsersTab(); return false;">View All →</a>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Application</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Expiry</th>
+              </tr>
+            </thead>
+            <tbody id="recentUsersTable">
+              <tr>
+                <td colspan="5" class="empty-state">
+                  <div class="empty-state-text">No users yet</div>
+                  <div class="empty-state-subtext">Click "Add User" to create your first user</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Recent Activity</h2>
+          <a href="#" class="card-action">View All →</a>
+        </div>
+        <div class="activity-list" id="activityList">
+          <div class="activity-item">
+            <div class="activity-icon green">✓</div>
+            <div class="activity-content">
+              <div class="activity-title">System Started</div>
+              <div class="activity-description">Dashboard initialized successfully</div>
+              <div class="activity-time">Just now</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analytics Section -->
+    <div class="card analytics-card">
+      <div class="card-header">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <h2 class="card-title">User Growth Analytics</h2>
+          <div class="chart-period-tabs">
+            <button class="chart-tab active" onclick="switchChartPeriod('7d', this)">7D</button>
+            <button class="chart-tab" onclick="switchChartPeriod('30d', this)">30D</button>
+            <button class="chart-tab" onclick="switchChartPeriod('90d', this)">90D</button>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#dc2626"></span>Total Users</span>
+          <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#10b981"></span>Active</span>
+          <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#f59e0b"></span>Paused</span>
+        </div>
+      </div>
+
+      <!-- Mini KPI row -->
+      <div class="chart-kpi-row">
+        <div class="chart-kpi">
+          <div class="chart-kpi-val" id="kpiPeak">—</div>
+          <div class="chart-kpi-lbl">Peak Users</div>
+        </div>
+        <div class="chart-kpi-divider"></div>
+        <div class="chart-kpi">
+          <div class="chart-kpi-val" id="kpiAvg">—</div>
+          <div class="chart-kpi-lbl">Avg / Day</div>
+        </div>
+        <div class="chart-kpi-divider"></div>
+        <div class="chart-kpi">
+          <div class="chart-kpi-val" id="kpiGrowth" style="color:#10b981">—</div>
+          <div class="chart-kpi-lbl">Growth</div>
+        </div>
+        <div class="chart-kpi-divider"></div>
+        <div class="chart-kpi">
+          <div class="chart-kpi-val" id="kpiNew">—</div>
+          <div class="chart-kpi-lbl">New (period)</div>
+        </div>
+      </div>
+
+      <div class="chart-container" style="height:280px; display:block; background:transparent; padding:0;">
+        <canvas id="growthChart"></canvas>
+      </div>
+    </div>
+
+    <!-- ================================
+         SETTINGS TAB SECTION
+         ================================ -->
+    <div class="settings-tab-section" id="settingsTabSection">
+
+      <!-- Messages Settings -->
+      <div class="messages-settings-wrapper">
+
+        <div class="messages-settings-header">
+          <div class="messages-settings-icon">💬</div>
+          <div class="messages-settings-title-group">
+            <h2>Messages Settings</h2>
+            <p>Customize authentication response messages shown to your users</p>
+          </div>
+        </div>
+
+        <div class="messages-settings-card">
+
+          <div class="messages-fields-grid">
+
+            <!-- Login Success -->
+            <div class="msg-form-group">
+              <label class="msg-form-label" for="msgLoginSuccess">
+                <span class="msg-form-label-icon success">✓</span>
+                Login Success Message
+              </label>
+              <div class="msg-input-wrapper">
+                <input
+                  type="text"
+                  id="msgLoginSuccess"
+                  class="msg-input"
+                  placeholder="e.g. Welcome back! Login successful."
+                  autocomplete="off"
+                />
+                <div class="msg-input-glow"></div>
+              </div>
+            </div>
+
+            <!-- Wrong Password -->
+            <div class="msg-form-group">
+              <label class="msg-form-label" for="msgWrongPassword">
+                <span class="msg-form-label-icon danger">🔒</span>
+                Wrong Password Message
+              </label>
+              <div class="msg-input-wrapper">
+                <input
+                  type="text"
+                  id="msgWrongPassword"
+                  class="msg-input"
+                  placeholder="e.g. Incorrect password. Please try again."
+                  autocomplete="off"
+                />
+                <div class="msg-input-glow"></div>
+              </div>
+            </div>
+
+            <!-- Wrong Username -->
+            <div class="msg-form-group">
+              <label class="msg-form-label" for="msgWrongUsername">
+                <span class="msg-form-label-icon danger">👤</span>
+                Wrong Username Message
+              </label>
+              <div class="msg-input-wrapper">
+                <input
+                  type="text"
+                  id="msgWrongUsername"
+                  class="msg-input"
+                  placeholder="e.g. Username not recognized."
+                  autocomplete="off"
+                />
+                <div class="msg-input-glow"></div>
+              </div>
+            </div>
+
+            <!-- User Paused -->
+            <div class="msg-form-group">
+              <label class="msg-form-label" for="msgUserPaused">
+                <span class="msg-form-label-icon warning">⏸</span>
+                User Paused Message
+              </label>
+              <div class="msg-input-wrapper">
+                <input
+                  type="text"
+                  id="msgUserPaused"
+                  class="msg-input"
+                  placeholder="e.g. Your account has been paused."
+                  autocomplete="off"
+                />
+                <div class="msg-input-glow"></div>
+              </div>
+            </div>
+
+            <!-- HWID Mismatch -->
+            <div class="msg-form-group">
+              <label class="msg-form-label" for="msgHwidMismatch">
+                <span class="msg-form-label-icon info">💻</span>
+                HWID Mismatch Message
+              </label>
+              <div class="msg-input-wrapper">
+                <input
+                  type="text"
+                  id="msgHwidMismatch"
+                  class="msg-input"
+                  placeholder="e.g. Hardware ID mismatch detected."
+                  autocomplete="off"
+                />
+                <div class="msg-input-glow"></div>
+              </div>
+            </div>
+
+            <!-- User Not Found -->
+            <div class="msg-form-group">
+              <label class="msg-form-label" for="msgUserNotFound">
+                <span class="msg-form-label-icon warning">🔍</span>
+                User Not Found Message
+              </label>
+              <div class="msg-input-wrapper">
+                <input
+                  type="text"
+                  id="msgUserNotFound"
+                  class="msg-input"
+                  placeholder="e.g. No account found with this username."
+                  autocomplete="off"
+                />
+                <div class="msg-input-glow"></div>
+              </div>
+            </div>
+
+            <!-- Wrong Application — full width -->
+            <div class="msg-form-group messages-field-full">
+              <label class="msg-form-label" for="msgWrongApplication">
+                <span class="msg-form-label-icon purple">📱</span>
+                Wrong Application Message
+              </label>
+              <div class="msg-input-wrapper">
+                <input
+                  type="text"
+                  id="msgWrongApplication"
+                  class="msg-input"
+                  placeholder="e.g. This application is not authorized or does not exist."
+                  autocomplete="off"
+                />
+                <div class="msg-input-glow"></div>
+              </div>
+            </div>
+
+          </div><!-- /.messages-fields-grid -->
+
+          <hr class="messages-divider">
+
+          <div class="messages-actions">
+            <div class="messages-status-bar">
+              <span class="messages-status-dot"></span>
+              <span id="msgStatusText">All changes unsaved</span>
+            </div>
+            <button class="btn-messages-reset" onclick="resetMessages()">
+              <span>↺</span>
+              <span>Reset</span>
+            </button>
+            <button class="btn-messages-save" onclick="saveMessages()">
+              <span>💾</span>
+              <span>Save Messages</span>
+            </button>
+          </div>
+
+        </div><!-- /.messages-settings-card -->
+
+      </div><!-- /.messages-settings-wrapper -->
+
+    </div><!-- /#settingsTabSection -->
+
+    <!-- ================================
+         LICENSE TAB SECTION
+         ================================ -->
+    <div class="license-tab-section" id="licenseTabSection">
+
+      <div class="lic-hero">
+        <div class="lic-hero-badge"><span class="lic-hero-badge-dot"></span>HydraAuth SDK</div>
+        <h2 class="lic-hero-title">License Integration</h2>
+        <p class="lic-hero-sub">Drop the snippets below into your C# project to connect your app with HydraAuth authentication.</p>
+      </div>
+
+      <!-- Download SDK File Card -->
+      <div class="lic-download-card">
+        <div class="lic-download-left">
+          <div class="lic-download-file-icon">
+            <span class="lic-file-ext">CS</span>
+          </div>
+          <div class="lic-download-info">
+            <div class="lic-download-filename">HydraAuth.cs</div>
+            <div class="lic-download-meta">
+              <span class="lic-download-badge">C# Source File</span>
+              <span class="lic-download-size">&#183; SDK Integration Class</span>
+            </div>
+            <div class="lic-download-desc">Ready-to-use authentication wrapper. Drop into your project, fill in your credentials, and call <code>HydraAuth.Login()</code>.</div>
+          </div>
+        </div>
+        <a href="/static/HydraAuth.cs" download="HydraAuth.cs" class="lic-download-btn">
+          <svg class="lic-dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Download File</span>
+        </a>
+      </div>
+
+      <div class="lic-grid">
+
+        <!-- Card 1: App Init -->
+        <div class="lic-card">
+          <div class="lic-card-header">
+            <div class="lic-card-icon purple">&#9881;&#65039;</div>
+            <div>
+              <div class="lic-card-title">App Initialisation</div>
+              <div class="lic-card-subtitle">Configure your HydraAuth API instance</div>
+            </div>
+            <button class="lic-copy-btn" onclick="copyCode('licCode1', this)">
+              <span class="lic-copy-icon">&#128203;</span>
+              <span class="lic-copy-label">Copy</span>
+            </button>
+          </div>
+          <div class="lic-code-block" id="licCode1"><span class="lic-kw">public static</span> api HydraAuthApp <span class="lic-op">=</span> <span class="lic-kw">new</span> api<span class="lic-pu">(</span>
+    name<span class="lic-op">:</span>    <span class="lic-st">"<span class='lic-ph'>// Your App Name</span>"</span><span class="lic-pu">,</span>
+    ownerid<span class="lic-op">:</span> <span class="lic-st">"<span class='lic-ph'>// Your Account ID</span>"</span><span class="lic-pu">,</span>
+    version<span class="lic-op">:</span> <span class="lic-st">"1"</span>
+    <span class="lic-cm">// path: @"Your_Path_Here"  (optional)</span>
+<span class="lic-pu">);</span></div>
+          <div class="lic-info-row">
+            <div class="lic-info-item"><span class="lic-info-dot blue"></span><span><strong>name</strong> &mdash; App name shown in dashboard</span></div>
+            <div class="lic-info-item"><span class="lic-info-dot purple"></span><span><strong>ownerid</strong> &mdash; Your HydraAuth account ID</span></div>
+            <div class="lic-info-item"><span class="lic-info-dot green"></span><span><strong>version</strong> &mdash; Used for auto-download updates</span></div>
+          </div>
+        </div>
+
+        <!-- Card 2: Login Flow -->
+        <div class="lic-card">
+          <div class="lic-card-header">
+            <div class="lic-card-icon green">&#128272;</div>
+            <div>
+              <div class="lic-card-title">Login &amp; Auth Flow</div>
+              <div class="lic-card-subtitle">Authenticate users and show admin messages</div>
+            </div>
+            <button class="lic-copy-btn" onclick="copyCode('licCode2', this)">
+              <span class="lic-copy-icon">&#128203;</span>
+              <span class="lic-copy-label">Copy</span>
+            </button>
+          </div>
+          <div class="lic-code-block" id="licCode2">HydraAuth<span class="lic-pu">.</span>login<span class="lic-pu">(</span>guna2TextBox1<span class="lic-pu">.</span>Text<span class="lic-pu">,</span> guna2TextBox2<span class="lic-pu">.</span>Text<span class="lic-pu">);</span>
+
+<span class="lic-kw">if</span> <span class="lic-pu">(</span>HydraAuth<span class="lic-pu">.</span>response<span class="lic-pu">.</span>status <span class="lic-op">==</span> <span class="lic-st">"success"</span><span class="lic-pu">)</span> <span class="lic-pu">{</span>
+    <span class="lic-kw">string</span> message <span class="lic-op">=</span> HydraAuth<span class="lic-pu">.</span>GetLatestMessage<span class="lic-pu">(</span>guna2TextBox1<span class="lic-pu">.</span>Text<span class="lic-pu">);</span>
+
+    <span class="lic-kw">if</span> <span class="lic-pu">(!</span><span class="lic-kw">string</span><span class="lic-pu">.</span>IsNullOrEmpty<span class="lic-pu">(</span>message<span class="lic-pu">))</span> <span class="lic-pu">{</span>
+        <span class="lic-kw">var</span> msgDialog <span class="lic-op">=</span> <span class="lic-kw">new</span> Guna2MessageDialog<span class="lic-pu">();</span>
+        msgDialog<span class="lic-pu">.</span>Caption  <span class="lic-op">=</span> <span class="lic-st">"Admin Message"</span><span class="lic-pu">;</span>
+        msgDialog<span class="lic-pu">.</span>Text     <span class="lic-op">=</span> message<span class="lic-pu">;</span>
+        msgDialog<span class="lic-pu">.</span>Icon     <span class="lic-op">=</span> MessageDialogIcon<span class="lic-pu">.</span>Warning<span class="lic-pu">;</span>
+        msgDialog<span class="lic-pu">.</span>Buttons  <span class="lic-op">=</span> MessageDialogButtons<span class="lic-pu">.</span>OK<span class="lic-pu">;</span>
+        msgDialog<span class="lic-pu">.</span>Show<span class="lic-pu">();</span>
+    <span class="lic-pu">}</span>
+
+    Form2 main <span class="lic-op">=</span> <span class="lic-kw">new</span> Form2<span class="lic-pu">();</span>
+    main<span class="lic-pu">.</span>Show<span class="lic-pu">();</span>
+    <span class="lic-kw">this</span><span class="lic-pu">.</span>Hide<span class="lic-pu">();</span>
+<span class="lic-pu">}</span> <span class="lic-kw">else</span> <span class="lic-pu">{</span>
+    status<span class="lic-pu">.</span>Text <span class="lic-op">=</span> <span class="lic-st">"Status: "</span> <span class="lic-op">+</span> HydraAuth<span class="lic-pu">.</span>response<span class="lic-pu">.</span>message<span class="lic-pu">;</span>
+<span class="lic-pu">}</span></div>
+          <div class="lic-flow-steps">
+            <div class="lic-step"><div class="lic-step-num">1</div><div class="lic-step-text">Call <code>HydraAuth.login()</code> with username &amp; password</div></div>
+            <div class="lic-step"><div class="lic-step-num">2</div><div class="lic-step-text">Check <code>response.status == "success"</code></div></div>
+            <div class="lic-step"><div class="lic-step-num">3</div><div class="lic-step-text">Fetch &amp; display any pending admin message</div></div>
+            <div class="lic-step"><div class="lic-step-num">4</div><div class="lic-step-text">Open <code>Form2</code> and hide the login form</div></div>
+          </div>
+        </div>
+
+      </div><!-- /.lic-grid -->
+
+      <!-- Quick Reference Bar -->
+      <div class="lic-ref-bar">
+        <div class="lic-ref-title">&#128216; Quick Reference</div>
+        <div class="lic-ref-items">
+          <div class="lic-ref-item">
+            <div class="lic-ref-method">HydraAuth.login(user, pass)</div>
+            <div class="lic-ref-desc">Authenticate a user against the backend</div>
+          </div>
+          <div class="lic-ref-item">
+            <div class="lic-ref-method">HydraAuth.response.status</div>
+            <div class="lic-ref-desc">Returns <span class="badge success">success</span> or error string</div>
+          </div>
+          <div class="lic-ref-item">
+            <div class="lic-ref-method">HydraAuth.GetLatestMessage(user)</div>
+            <div class="lic-ref-desc">Fetch the latest admin broadcast message</div>
+          </div>
+          <div class="lic-ref-item">
+            <div class="lic-ref-method">HydraAuth.response.message</div>
+            <div class="lic-ref-desc">Detailed error/status description</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /#licenseTabSection -->
+
+  </main>
+
+  <!-- ══════════════════════════════════════
+       API KEY REVEAL MODAL
+       ══════════════════════════════════════ -->
+  <div class="modal" id="apiKeyRevealModal">
+    <div class="modal-content" style="max-width:520px;">
+      <div class="modal-header" style="border-bottom:1px solid rgba(16,185,129,0.2);">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;background:rgba(16,185,129,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;">🔑</div>
+          <div>
+            <div class="modal-title" style="color:#34d399;">Application Created!</div>
+            <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">Your API key has been generated</div>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeApiKeyModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- Warning banner -->
+        <div class="apikey-warn-banner">
+          <span style="font-size:18px;">⚠️</span>
+          <div>
+            <div style="font-weight:700;color:#fbbf24;margin-bottom:3px;">Save this key now!</div>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">This is the only time the full key is shown here. It's stored in your <code style="background:rgba(220, 38, 38,0.15);padding:1px 5px;border-radius:4px;color:#fca5a5;">users_data.json</code> — keep it safe.</div>
+          </div>
+        </div>
+
+        <!-- App name -->
+        <div style="margin-bottom:16px;">
+          <div style="font-size:12px;color:var(--text-tertiary);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">Application</div>
+          <div style="font-size:15px;font-weight:700;color:var(--text-primary);" id="apiKeyModalAppName"></div>
+        </div>
+
+        <!-- Key display -->
+        <div style="margin-bottom:24px;">
+          <div style="font-size:12px;color:var(--text-tertiary);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">API Key</div>
+          <div class="apikey-reveal-box">
+            <code id="apiKeyModalKey" class="apikey-reveal-code"></code>
+          </div>
+        </div>
+
+        <!-- Copy button -->
+        <button id="apiKeyModalCopyBtn" class="apikey-copy-full-btn" onclick="copyModalApiKey()">
+          📋 Copy API Key
+        </button>
+
+        <div style="text-align:center;margin-top:16px;font-size:12px;color:var(--text-tertiary);">
+          You can also view it anytime in the Applications tab (masked by default)
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Add User Modal -->
+  <div class="modal" id="addUserModal">
+    <div class="modal-content" style="max-width: 500px;">
+      <div class="modal-header">
+        <h2 class="modal-title">Add New User</h2>
+        <button class="modal-close" onclick="closeAddUserModal()">✕</button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Select Application *</label>
+          <select class="form-input" id="newUserApplication" required>
+            <option value="">-- Select an Application --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Username *</label>
+          <input type="text" class="form-input" id="newUsername" placeholder="Enter username" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password *</label>
+          <input type="password" class="form-input" id="newPassword" placeholder="Enter password" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Expiry Date *</label>
+          <input type="datetime-local" class="form-input" id="newExpiry" required>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-cancel" onclick="closeAddUserModal()">Cancel</button>
+        <button class="btn btn-save" onclick="saveNewUser()">Create User</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Users List Modal -->
+  <div class="modal" id="usersListModal">
+    <div class="modal-content" style="max-width: 1000px;">
+      <div class="modal-header">
+        <h2 class="modal-title">All Users</h2>
+        <button class="modal-close" onclick="closeUsersModal()">✕</button>
+      </div>
+      
+      <div class="modal-body">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <div style="color: var(--text-secondary);">Total Users: <span id="totalUsersCount" style="color: var(--accent-primary); font-weight: 700;">0</span></div>
+          <button class="btn btn-primary" onclick="openAddUserModalFromUsers()" style="padding: 8px 16px;">
+            <span>➕</span>
+            <span>Add New User</span>
+          </button>
+        </div>
+        
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Application</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Expiry</th>
+                <th>HWID</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="allUsersTable">
+              <tr>
+                <td colspan="7" class="empty-state">
+                  <div class="empty-state-icon">👥</div>
+                  <div class="empty-state-text">No users found</div>
+                  <div class="empty-state-subtext">Click "Add New User" to create your first user</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Applications Modal -->
+  <div class="modal" id="applicationsModal">
+    <div class="modal-content" style="max-width: 1200px;">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">📱 Applications</h2>
+          <p class="modal-subtitle">Manage your applications</p>
+        </div>
+        <button class="btn btn-secondary" onclick="closeApplicationsModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+          <div style="color: var(--text-secondary);">Total Applications: <span id="totalAppsCount" style="color: var(--accent-primary); font-weight: 700;">0</span></div>
+          <button class="btn btn-primary" onclick="openCreateApplicationModal()" style="padding: 10px 20px;">
+            <span>➕</span>
+            <span>Create Application</span>
+          </button>
+        </div>
+        
+        <div id="appsGridContainer" class="apps-grid">
+          <!-- Application cards will be inserted here -->
+        </div>
+
+        <div id="noAppsState" class="no-apps-state" style="display: none;">
+          <div class="no-apps-icon">📱</div>
+          <div class="no-apps-text">No applications found</div>
+          <div class="no-apps-subtext">Click "Create Application" to create your first application</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Application Modal -->
+  <div class="modal" id="createApplicationModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">➕ Create New Application</h2>
+          <p class="modal-subtitle">Add a new application to your system</p>
+        </div>
+        <button class="btn btn-secondary" onclick="closeCreateApplicationModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Application Name</label>
+          <input type="text" id="newAppName" class="form-input" placeholder="e.g., MyApp Pro">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Version</label>
+          <input type="text" id="newAppVersion" class="form-input" placeholder="e.g., 1.0.0">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea id="newAppDescription" class="form-input" rows="3" placeholder="Brief description of your application"></textarea>
+        </div>
+        
+        <div style="display: flex; gap: 10px; margin-top: 30px;">
+          <button class="btn btn-primary" onclick="saveNewApplication()" style="flex: 1;">
+            <span>💾</span>
+            <span>Create Application</span>
+          </button>
+          <button class="btn btn-secondary" onclick="closeCreateApplicationModal()" style="flex: 1;">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Management Modal -->
+  <div class="modal" id="appManagementModal">
+    <div class="modal-content" style="max-width: 1200px;">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="appManagementTitle">⚙️ Manage Application</h2>
+          <p class="modal-subtitle" id="appManagementSubtitle">Manage users for this application</p>
+        </div>
+        <button class="btn btn-secondary" onclick="closeAppManagementModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- App Stats -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px;">
+          <div style="background: rgba(220, 38, 38, 0.1); border: 1px solid rgba(220, 38, 38, 0.3); border-radius: 12px; padding: 20px;">
+            <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 5px;">Total Users</div>
+            <div style="font-size: 28px; font-weight: 700; color: var(--accent-primary);" id="appTotalUsers">0</div>
+          </div>
+          <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 12px; padding: 20px;">
+            <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 5px;">Active Users</div>
+            <div style="font-size: 28px; font-weight: 700; color: var(--success);" id="appActiveUsers">0</div>
+          </div>
+          <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px; padding: 20px;">
+            <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 5px;">Paused Users</div>
+            <div style="font-size: 28px; font-weight: 700; color: var(--danger);" id="appPausedUsers">0</div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+          <div style="color: var(--text-secondary);">Users in this application: <span id="appUsersCount" style="color: var(--accent-primary); font-weight: 700;">0</span></div>
+          <button class="btn btn-primary" onclick="openAddUserForApp()" style="padding: 8px 16px;">
+            <span>➕</span>
+            <span>Add User</span>
+          </button>
+        </div>
+        
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Expiry</th>
+                <th>HWID</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appUsersTable">
+              <tr>
+                <td colspan="6" class="empty-state">
+                  <div class="empty-state-icon">👥</div>
+                  <div class="empty-state-text">No users in this application</div>
+                  <div class="empty-state-subtext">Click "Add User" to add users</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Global variables
+    let allUsers = [];
+    let allApplications = [];
+    let currentManagingApp = null;
+    let menuOpen = false;
+
+    // Toast Notification System
+    function showToast(message, description = '', type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      
+      // Icon based on type
+      const icons = {
+        success: '✓',
+        error: '✕',
+        warning: '⚠',
+        info: 'ℹ'
+      };
+      
+      toast.innerHTML = `
+        <div class="toast-icon ${type}">
+          ${icons[type] || icons.success}
+        </div>
+        <div class="toast-content">
+          <div class="toast-message">${message}</div>
+          ${description ? `<div class="toast-description">${description}</div>` : ''}
+        </div>
+        <button class="toast-close" onclick="closeToast(this)">✕</button>
+      `;
+      
+      container.appendChild(toast);
+      
+      // Auto remove after 5 seconds
+      setTimeout(() => {
+        removeToast(toast);
+      }, 5000);
+    }
+
+    function closeToast(button) {
+      const toast = button.closest('.toast');
+      removeToast(toast);
+    }
+
+    function removeToast(toast) {
+      toast.classList.add('removing');
+      setTimeout(() => {
+        toast.remove();
+      }, 300);
+    }
+    
+    // Backend API Functions
+    async function loadUsersFromBackend() {
+      try {
+        const response = await fetch('/api/users');
+        if (response.ok) {
+          allUsers = await response.json();
+          updateDashboard();
+        }
+      } catch (error) {
+        console.error('Error loading users:', error);
+      }
+    }
+
+    async function saveUserToBackend(user) {
+      try {
+        const response = await fetch('/api/users', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(user)
+        });
+        
+        const result = await response.json();
+        if (result.success) {
+          // Reload users from backend
+          await loadUsersFromBackend();
+          return true;
+        }
+        return false;
+      } catch (error) {
+        console.error('Error saving user:', error);
+        return false;
+      }
+    }
+
+    async function deleteUserFromBackend(username) {
+      try {
+        const response = await fetch(`/api/users/${username}`, {
+          method: 'DELETE'
+        });
+        
+        const result = await response.json();
+        if (result.success) {
+          // Reload users from backend
+          await loadUsersFromBackend();
+          return true;
+        }
+        return false;
+      } catch (error) {
+        console.error('Error deleting user:', error);
+        return false;
+      }
+    }
+
+    // Applications Backend API Functions
+    async function loadApplicationsFromBackend() {
+      try {
+        const response = await fetch('/api/applications');
+        if (response.ok) {
+          allApplications = await response.json();
+          updateApplicationsCount();
+        }
+      } catch (error) {
+        console.error('Error loading applications:', error);
+      }
+    }
+
+    async function saveApplicationToBackend(app) {
+      try {
+        const response = await fetch('/api/applications', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(app)
+        });
+        
+        const result = await response.json();
+        if (result.success) {
+          await loadApplicationsFromBackend();
+          return result; // return full result including API_KEY
+        }
+        return null;
+      } catch (error) {
+        console.error('Error saving application:', error);
+        return null;
+      }
+    }
+
+    async function deleteApplicationFromBackend(appName) {
+      try {
+        const response = await fetch(`/api/applications/${appName}`, {
+          method: 'DELETE'
+        });
+        
+        const result = await response.json();
+        if (result.success) {
+          await loadApplicationsFromBackend();
+          return true;
+        }
+        return false;
+      } catch (error) {
+        console.error('Error deleting application:', error);
+        return false;
+      }
+    }
+    
+    // Sample initial users
+    const initialUsers = [
+      {
+        Username: "john_doe",
+        Status: "Active",
+        CreatedAt: "2024-01-15",
+        Expiry: "2025-01-15",
+        HWID: "ABC123"
+      },
+      {
+        Username: "jane_smith",
+        Status: "Active",
+        CreatedAt: "2024-01-20",
+        Expiry: "2025-01-20",
+        HWID: null
+      },
+      {
+        Username: "bob_wilson",
+        Status: "Paused",
+        CreatedAt: "2024-01-25",
+        Expiry: "2024-12-25",
+        HWID: "XYZ789"
+      }
+    ];
+
+    // Initialize dashboard
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load users and applications from backend
+      loadUsersFromBackend();
+      loadApplicationsFromBackend();
+      updateDashboard();
+      
+      // Mobile menu toggle
+      const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+      const sidebar = document.getElementById('sidebar');
+      
+      mobileMenuToggle.addEventListener('click', function() {
+        menuOpen = !menuOpen;
+        sidebar.classList.toggle('active');
+        mobileMenuToggle.textContent = menuOpen ? '✕' : '☰';
+      });
+
+      // Close sidebar when clicking outside
+      document.addEventListener('click', function(e) {
+        if (window.innerWidth <= 1024) {
+          if (!sidebar.contains(e.target) && !mobileMenuToggle.contains(e.target) && menuOpen) {
+            sidebar.classList.remove('active');
+            mobileMenuToggle.textContent = '☰';
+            menuOpen = false;
+          }
+        }
+      });
+
+      // Active nav item handling
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+          navItems.forEach(nav => nav.classList.remove('active'));
+          this.classList.add('active');
+        });
+      });
+
+      console.log('HydraAuth Dashboard Loaded ✓');
+
+      // Close confirm modal on outside click
+      document.getElementById('confirmOverlay').addEventListener('click', function(e) {
+        if (e.target === this) confirmResolve(false);
+      });
+    });
+
+    // Show Dashboard
+    function showDashboard() {
+      closeUsersModal();
+      // Hide settings and license sections, show main dashboard content
+      document.getElementById('settingsTabSection').classList.remove('active');
+      document.getElementById('licenseTabSection').classList.remove('active');
+      document.querySelector('.stats-grid').style.display = '';
+      document.querySelector('.dashboard-grid').style.display = '';
+      document.querySelector('.card:last-of-type').style.display = '';
+      document.querySelector('header.header').querySelector('h1').textContent = 'Dashboard Overview';
+      document.querySelector('header.header .breadcrumb-item:last-child').textContent = 'Dashboard';
+    }
+
+    // Show Settings Tab
+    function showSettingsTab() {
+      // Hide dashboard panels
+      const statsGrid = document.querySelector('.stats-grid');
+      const dashGrid  = document.querySelector('.dashboard-grid');
+      const analyticsCard = document.querySelector('.card');
+
+      if (statsGrid) statsGrid.style.display = 'none';
+      if (dashGrid)  dashGrid.style.display  = 'none';
+      if (analyticsCard) analyticsCard.style.display = 'none';
+
+      // Close any open modals
+      closeUsersModal();
+
+      // Hide license section
+      document.getElementById('licenseTabSection').classList.remove('active');
+
+      // Show settings section
+      document.getElementById('settingsTabSection').classList.add('active');
+
+      // Load saved messages from backend
+      loadMessages();
+
+      // Update header
+      document.querySelector('header.header h1').textContent = 'Settings';
+      document.querySelector('header.header .breadcrumb-item:last-child').textContent = 'Settings';
+    }
+
+    // Show License Tab
+    function showLicenseTab() {
+      // Hide dashboard panels
+      const statsGrid = document.querySelector('.stats-grid');
+      const dashGrid  = document.querySelector('.dashboard-grid');
+      const analyticsCard = document.querySelector('.card');
+
+      if (statsGrid) statsGrid.style.display = 'none';
+      if (dashGrid)  dashGrid.style.display  = 'none';
+      if (analyticsCard) analyticsCard.style.display = 'none';
+
+      // Close any open modals
+      closeUsersModal();
+
+      // Hide settings section, show license section
+      document.getElementById('settingsTabSection').classList.remove('active');
+      document.getElementById('licenseTabSection').classList.add('active');
+
+      // Update header
+      document.querySelector('header.header h1').textContent = 'License Keys';
+      document.querySelector('header.header .breadcrumb-item:last-child').textContent = 'License Keys';
+    }
+
+    // Copy Code Snippet
+    function copyCode(elementId, btn) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+
+      // Strip HTML tags to get plain text
+      const text = el.innerText || el.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.classList.add('copied');
+        btn.querySelector('.lic-copy-icon').textContent = '\u2714';
+        btn.querySelector('.lic-copy-label').textContent = 'Copied!';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.querySelector('.lic-copy-icon').textContent = '\uD83D\uDCCB';
+          btn.querySelector('.lic-copy-label').textContent = 'Copy';
+        }, 2000);
+      }).catch(() => {
+        // Fallback for older browsers
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.querySelector('.lic-copy-label').textContent = 'Copied!';
+        setTimeout(() => { btn.querySelector('.lic-copy-label').textContent = 'Copy'; }, 2000);
+      });
+    }
+
+    // ─── Messages Settings Functions ───────────────────────────────────────
+
+    const MSG_FIELD_IDS = [
+      'msgLoginSuccess',
+      'msgWrongPassword',
+      'msgWrongUsername',
+      'msgUserPaused',
+      'msgHwidMismatch',
+      'msgUserNotFound',
+      'msgWrongApplication'
+    ];
+
+    // Field ID → JSON key mapping
+    const MSG_KEY_MAP = {
+      msgLoginSuccess:     'login_success',
+      msgWrongPassword:    'wrong_password',
+      msgWrongUsername:    'wrong_username',
+      msgUserPaused:       'user_paused',
+      msgHwidMismatch:     'hwid_mismatch',
+      msgUserNotFound:     'user_not_found',
+      msgWrongApplication: 'wrong_application'
+    };
+
+    // Load messages from backend and fill fields
+    async function loadMessages() {
+      try {
+        const res = await fetch('/api/messages');
+        if (!res.ok) return;
+        const msgs = await res.json();
+
+        Object.entries(MSG_KEY_MAP).forEach(([inputId, jsonKey]) => {
+          const input = document.getElementById(inputId);
+          if (input && msgs[jsonKey]) input.value = msgs[jsonKey];
+        });
+      } catch (err) {
+        console.error('Failed to load messages:', err);
+      }
+    }
+
+    async function saveMessages() {
+      // Build payload using correct JSON keys
+      const payload = {};
+      let allFilled = true;
+
+      Object.entries(MSG_KEY_MAP).forEach(([inputId, jsonKey]) => {
+        const input = document.getElementById(inputId);
+        const val = input ? input.value.trim() : '';
+        payload[jsonKey] = val;
+        if (!val) allFilled = false;
+      });
+
+      // Animate save button
+      const saveBtn = document.querySelector('.btn-messages-save');
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<span>⏳</span><span>Saving…</span>';
+
+      try {
+        const res = await fetch('/api/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await res.json();
+
+        if (result.success) {
+          const statusText = document.getElementById('msgStatusText');
+          const now = new Date();
+          const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+          statusText.textContent = `Last saved at ${timeStr}`;
+
+          if (!allFilled) {
+            showToast('Messages Saved', 'Some fields were empty and kept their previous values.', 'warning');
+          } else {
+            showToast('Messages Saved Successfully', 'All 7 custom messages have been updated.', 'success');
+          }
+        } else {
+          showToast('Save Failed', 'Could not save messages. Try again.', 'error');
+        }
+      } catch (err) {
+        showToast('Server Error', 'Could not connect to backend.', 'error');
+        console.error('saveMessages error:', err);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = '<span>💾</span><span>Save Messages</span>';
+      }
+    }
+
+    const DEFAULT_MESSAGES = {
+      login_success:     'Login successful! Welcome back.',
+      wrong_password:    'Incorrect password. Please try again.',
+      wrong_username:    'Username not found. Please check and try again.',
+      user_paused:       'Your account has been paused. Contact support.',
+      hwid_mismatch:     'Hardware ID mismatch. Unauthorized device.',
+      user_not_found:    'No account found with the provided credentials.',
+      wrong_application: 'This application is not authorized or does not exist.'
+    };
+
+    async function resetMessages() {
+      // Fill fields with defaults
+      Object.entries(MSG_KEY_MAP).forEach(([inputId, jsonKey]) => {
+        const input = document.getElementById(inputId);
+        if (input) input.value = DEFAULT_MESSAGES[jsonKey];
+      });
+
+      // Save defaults to backend
+      try {
+        const res = await fetch('/api/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(DEFAULT_MESSAGES)
+        });
+
+        const result = await res.json();
+
+        const statusText = document.getElementById('msgStatusText');
+        if (result.success) {
+          const now = new Date();
+          const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+          statusText.textContent = `Reset & saved at ${timeStr}`;
+          showToast('Messages Reset', 'All messages restored to defaults and saved.', 'info');
+        } else {
+          statusText.textContent = 'All changes unsaved';
+          showToast('Reset Failed', 'Could not save default messages.', 'error');
+        }
+      } catch (err) {
+        showToast('Server Error', 'Could not connect to backend.', 'error');
+      }
+    }
+
+
+    // Show Users Tab
+    function showUsersTab() {
+      const usersModal = document.getElementById('usersListModal');
+      usersModal.classList.add('active');
+      loadAllUsers();
+    }
+
+    // Show Applications Tab
+    function showApplicationsTab() {
+      const appsModal = document.getElementById('applicationsModal');
+      appsModal.classList.add('active');
+      loadAllApplications();
+    }
+
+    // Close Applications Modal
+    function closeApplicationsModal() {
+      document.getElementById('applicationsModal').classList.remove('active');
+    }
+
+    // Open Create Application Modal
+    function openCreateApplicationModal() {
+      document.getElementById('createApplicationModal').classList.add('active');
+      document.getElementById('newAppName').value = '';
+      document.getElementById('newAppVersion').value = '';
+      document.getElementById('newAppDescription').value = '';
+    }
+
+    // Close Create Application Modal
+    function closeCreateApplicationModal() {
+      document.getElementById('createApplicationModal').classList.remove('active');
+    }
+
+    // Save New Application
+    async function saveNewApplication() {
+      const appName = document.getElementById('newAppName').value.trim();
+      const appVersion = document.getElementById('newAppVersion').value.trim();
+      const appDescription = document.getElementById('newAppDescription').value.trim();
+
+      if (!appName || !appVersion) {
+        showToast('Missing Information', 'Please fill all required fields', 'error');
+        return;
+      }
+
+      const existingApp = allApplications.find(a => a.Name === appName);
+      if (existingApp) {
+        showToast('Application Already Exists', `Application "${appName}" already exists`, 'error');
+        return;
+      }
+
+      const newApp = {
+        Name: appName,
+        Version: appVersion,
+        Description: appDescription || 'No description',
+        Status: "Active",
+        CreatedAt: new Date().toISOString().split('T')[0]
+      };
+
+      const result = await saveApplicationToBackend(newApp);
+
+      if (result && result.success) {
+        addActivity({color: 'green', emoji: '📱'}, 'Application Created', `New application ${appName} was created`);
+        closeCreateApplicationModal();
+        loadAllApplications();
+        updateDashboard();
+        // Show API Key reveal modal with real key from backend
+        showApiKeyModal(appName, result.API_KEY);
+      } else {
+        showToast('Failed to Create Application', 'Please try again', 'error');
+      }
+    }
+
+    // Delete Application
+    async function deleteApplication(appName) {
+      const appUsers = allUsers.filter(u => u.Application === appName);
+      const userCount = appUsers.length;
+
+      const warningLine = userCount > 0
+        ? `<br><br><span style="color:#fbbf24;">⚠️ This will also delete <strong>${userCount} user(s)</strong> linked to this app!</span>`
+        : '';
+
+      const ok = await showConfirm({
+        type: 'danger',
+        icon: '📱',
+        title: 'Delete Application',
+        message: `Are you sure you want to delete <strong>${appName}</strong>?${warningLine}`,
+        okText: 'Delete App'
+      });
+      if (!ok) return;
+
+      const deleted = await deleteApplicationFromBackend(appName);
+      if (deleted) {
+        loadAllApplications();
+        updateDashboard();
+        addActivity({color: 'red', emoji: '🗑️'}, 'Application Deleted', `Application ${appName} and ${userCount} user(s) were deleted`);
+        showToast('Application Deleted', `"${appName}" and ${userCount} user(s) have been deleted.`, 'success');
+      } else {
+        showToast('Delete Failed', 'Failed to delete application. Try again.', 'error');
+      }
+    }
+
+    // Load All Applications
+    function loadAllApplications() {
+      const gridContainer = document.getElementById('appsGridContainer');
+      const noAppsState = document.getElementById('noAppsState');
+      const totalCountSpan = document.getElementById('totalAppsCount');
+      
+      if (allApplications.length === 0) {
+        gridContainer.innerHTML = '';
+        gridContainer.style.display = 'none';
+        noAppsState.style.display = 'block';
+        totalCountSpan.textContent = '0';
+        return;
+      }
+
+      gridContainer.style.display = 'grid';
+      noAppsState.style.display = 'none';
+      gridContainer.innerHTML = '';
+      
+      const sortedApps = [...allApplications].reverse();
+      
+      sortedApps.forEach((app) => {
+        const userCount = allUsers.filter(u => u.Application === app.Name).length;
+
+        // Use the REAL API_KEY from backend JSON
+        const apiKey = app.API_KEY || '—';
+        const safeId = app.Name.replace(/\s/g, '_').replace(/[^a-zA-Z0-9_]/g, '');
+        const maskedKey = apiKey.length > 12
+          ? apiKey.substring(0, 8) + '••••••••••••' + apiKey.slice(-4)
+          : apiKey;
+
+        const card = document.createElement('div');
+        card.className = 'app-card';
+        card.innerHTML = `
+          <div class="app-card-header">
+            <div>
+              <div class="app-name">${app.Name}</div>
+              <div class="app-created">Created ${app.CreatedAt} &nbsp;·&nbsp; v${app.Version || '1.0'}</div>
+            </div>
+            <button class="app-delete-btn" onclick="deleteApplication('${app.Name}')" title="Delete Application">
+              🗑️
+            </button>
+          </div>
+
+          <div class="app-api-section">
+            <div class="app-api-label">
+              🔑 API Key
+              <span class="app-api-live-dot"></span>
+            </div>
+            <div class="app-api-key-container">
+              <div class="app-api-key" id="apiKey_${safeId}" data-real="${apiKey}" data-masked="${maskedKey}" data-visible="false">${maskedKey}</div>
+              <button class="app-api-eye-btn" onclick="toggleApiKeyVisibility('${safeId}')" title="Show/Hide Key">👁️</button>
+              <button class="app-copy-btn" onclick="copyApiKey('${safeId}')" title="Copy API Key">📋</button>
+            </div>
+          </div>
+
+          <div class="app-footer">
+            <div class="app-users-count">
+              <span>👥</span>
+              <span>${userCount} user${userCount !== 1 ? 's' : ''}</span>
+            </div>
+            <button class="app-manage-btn" onclick="manageApplication('${app.Name}')">
+              <span>Manage</span>
+              <span>↗</span>
+            </button>
+          </div>
+        `;
+
+        gridContainer.appendChild(card);
+      });
+      
+      totalCountSpan.textContent = allApplications.length;
+    }
+
+    // Toggle API Key visibility (eye button)
+    function toggleApiKeyVisibility(safeId) {
+      const el = document.getElementById(`apiKey_${safeId}`);
+      if (!el) return;
+      const isVisible = el.dataset.visible === 'true';
+      if (isVisible) {
+        el.textContent   = el.dataset.masked;
+        el.dataset.visible = 'false';
+      } else {
+        el.textContent   = el.dataset.real;
+        el.dataset.visible = 'true';
+      }
+    }
+
+    // Copy real API Key to Clipboard
+    function copyApiKey(safeId) {
+      const el = document.getElementById(`apiKey_${safeId}`);
+      if (!el) return;
+      const realKey = el.dataset.real || el.textContent;
+
+      navigator.clipboard.writeText(realKey).then(() => {
+        const prev = el.textContent;
+        el.textContent = '✓ Copied!';
+        el.style.color = '#34d399';
+        setTimeout(() => {
+          el.textContent = el.dataset.visible === 'true' ? el.dataset.real : el.dataset.masked;
+          el.style.color = '';
+        }, 2000);
+      }).catch(() => {
+        showToast('Copy Failed', 'Please copy the API key manually.', 'error');
+      });
+    }
+
+    // Show API Key reveal modal after app creation
+    function showApiKeyModal(appName, apiKey) {
+      document.getElementById('apiKeyModalAppName').textContent = appName;
+      document.getElementById('apiKeyModalKey').textContent     = apiKey;
+      document.getElementById('apiKeyRevealModal').classList.add('active');
+    }
+
+    function closeApiKeyModal() {
+      document.getElementById('apiKeyRevealModal').classList.remove('active');
+    }
+
+    function copyModalApiKey() {
+      const key = document.getElementById('apiKeyModalKey').textContent;
+      navigator.clipboard.writeText(key).then(() => {
+        const btn = document.getElementById('apiKeyModalCopyBtn');
+        btn.innerHTML = '✓ Copied!';
+        btn.style.background = 'linear-gradient(135deg,#10b981,#059669)';
+        setTimeout(() => {
+          btn.innerHTML = '📋 Copy API Key';
+          btn.style.background = '';
+        }, 2000);
+      });
+    }
+
+    // Update Applications Count
+    function updateApplicationsCount() {
+      document.getElementById('totalApps').textContent = allApplications.length;
+    }
+
+    // Manage Application - Show users of specific app
+    function manageApplication(appName) {
+      currentManagingApp = appName;
+      
+      // Find the application
+      const app = allApplications.find(a => a.Name === appName);
+      if (!app) {
+        showToast('App Not Found', 'Application not found!', 'error');
+        return;
+      }
+      
+      // Update modal title
+      document.getElementById('appManagementTitle').textContent = `⚙️ Manage: ${appName}`;
+      document.getElementById('appManagementSubtitle').textContent = `${app.Description} - Version ${app.Version}`;
+      
+      // Show modal
+      document.getElementById('appManagementModal').classList.add('active');
+      
+      // Load users for this app
+      loadAppUsers(appName);
+    }
+
+    // Close App Management Modal
+    function closeAppManagementModal() {
+      document.getElementById('appManagementModal').classList.remove('active');
+      currentManagingApp = null;
+    }
+
+    // Load Users for Specific App
+    function loadAppUsers(appName) {
+      const appUsers = allUsers.filter(u => u.Application === appName);
+      const tableBody = document.getElementById('appUsersTable');
+      
+      // Update stats
+      const totalUsers = appUsers.length;
+      const activeUsers = appUsers.filter(u => u.Status === 'Active').length;
+      const pausedUsers = appUsers.filter(u => u.Status === 'Paused').length;
+      
+      document.getElementById('appTotalUsers').textContent = totalUsers;
+      document.getElementById('appActiveUsers').textContent = activeUsers;
+      document.getElementById('appPausedUsers').textContent = pausedUsers;
+      document.getElementById('appUsersCount').textContent = totalUsers;
+      
+      if (appUsers.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="6" class="empty-state">
+              <div class="empty-state-icon">👥</div>
+              <div class="empty-state-text">No users in this application</div>
+              <div class="empty-state-subtext">Click "Add User" to add users</div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tableBody.innerHTML = '';
+      
+      appUsers.reverse().forEach((user) => {
+        const initials = user.Username.substring(0, 2).toUpperCase();
+        const statusClass = user.Status === 'Active' ? 'success' : 'danger';
+        const hwidBadge = user.HWID ? 
+          '<span class="badge info">Bound</span>' : 
+          '<span class="badge warning">Not Bound</span>';
+        
+        const isPaused = user.Status === 'Paused';
+        const statusIcon = isPaused ? '▶️' : '⏸️';
+        const statusClass2 = isPaused ? 'play' : 'pause';
+        const statusTitle = isPaused ? 'Unpause User' : 'Pause User';
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>
+            <div class="user-cell">
+              <div class="user-avatar-small">${initials}</div>
+              <div class="user-info-cell">
+                <div class="user-name-cell">${user.Username}</div>
+                <div class="user-email-cell">ID: ${user.Username}</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge ${statusClass}"><span class="status-dot"></span> ${user.Status}</span></td>
+          <td>${user.CreatedAt}</td>
+          <td>${user.Expiry}</td>
+          <td>${hwidBadge}</td>
+          <td>
+            <div class="action-buttons">
+              <button class="icon-btn reset" onclick="resetUserHWID('${user.Username}')" title="Reset HWID">
+                🔄
+              </button>
+              <button class="icon-btn ${statusClass2}" onclick="toggleUserStatus('${user.Username}')" title="${statusTitle}">
+                ${statusIcon}
+              </button>
+              <button class="icon-btn edit" onclick="editUser('${user.Username}')" title="Edit User">
+                📅
+              </button>
+              <button class="icon-btn delete" onclick="deleteUserFromApp('${user.Username}')" title="Delete User">
+                🗑️
+              </button>
+            </div>
+          </td>
+        `;
+        
+        tableBody.appendChild(row);
+      });
+    }
+
+    // Open Add User Modal for Current App
+    function openAddUserForApp() {
+      if (!currentManagingApp) {
+        showToast('No App Selected', 'Please select an application first!', 'warning');
+        return;
+      }
+      
+      // Close management modal
+      closeAppManagementModal();
+      
+      // Open add user modal with pre-selected app
+      setTimeout(() => {
+        const appSelect = document.getElementById('newUserApplication');
+        appSelect.innerHTML = '<option value="">-- Select an Application --</option>';
+        
+        allApplications.forEach(app => {
+          const option = document.createElement('option');
+          option.value = app.Name;
+          option.textContent = `${app.Name} (${app.Version})`;
+          if (app.Name === currentManagingApp) {
+            option.selected = true;
+          }
+          appSelect.appendChild(option);
+        });
+        
+        document.getElementById('addUserModal').classList.add('active');
+        document.getElementById('newUsername').value = '';
+        document.getElementById('newPassword').value = '';
+        document.getElementById('newExpiry').value = '';
+      }, 300);
+    }
+
+    // Delete User from App Management
+    async function deleteUserFromApp(username) {
+      const ok = await showConfirm({
+        type: 'danger',
+        icon: '🗑️',
+        title: 'Delete User',
+        message: `Are you sure you want to delete user <strong>${username}</strong>? This action cannot be undone.`,
+        okText: 'Delete'
+      });
+      if (!ok) return;
+
+      const deleted = await deleteUserFromBackend(username);
+      if (deleted) {
+        showToast('User Deleted', `"${username}" has been deleted successfully.`, 'success');
+        addActivity({color: 'red', emoji: '🗑️'}, 'User Deleted', `User ${username} was deleted`);
+        if (currentManagingApp) loadAppUsers(currentManagingApp);
+        loadAllUsers();
+        updateDashboard();
+      } else {
+        showToast('Delete Failed', 'Could not delete user. Try again.', 'error');
+      }
+    }
+
+    // Edit User (Placeholder for future functionality)
+    function editUser(username) {
+      showToast('Coming Soon', `Edit functionality for "${username}" is coming soon!`, 'info');
+    }
+
+    // Toggle User Status (Pause/Unpause)
+    async function toggleUserStatus(username) {
+      const user = allUsers.find(u => u.Username === username);
+      if (!user) { showToast('User Not Found', 'Unable to find user', 'error'); return; }
+
+      const newStatus = user.Status === 'Active' ? 'Paused' : 'Active';
+      const isPausing = newStatus === 'Paused';
+
+      const ok = await showConfirm({
+        type: isPausing ? 'warning' : 'info',
+        icon: isPausing ? '⏸️' : '▶️',
+        title: isPausing ? 'Pause User' : 'Unpause User',
+        message: `Are you sure you want to ${isPausing ? 'pause' : 'unpause'} user <strong>${username}</strong>?`,
+        okText: isPausing ? 'Pause' : 'Unpause'
+      });
+      if (!ok) return;
+
+      user.Status = newStatus;
+      const updated = await updateUserInBackend(username, user);
+
+      if (updated) {
+        addActivity(
+          {color: newStatus === 'Active' ? 'green' : 'yellow', emoji: newStatus === 'Active' ? '▶️' : '⏸️'},
+          `User ${isPausing ? 'Paused' : 'Unpaused'}`,
+          `User ${username} has been ${isPausing ? 'paused' : 'unpaused'}`
+        );
+        if (currentManagingApp) loadAppUsers(currentManagingApp);
+        else loadAllUsers();
+        updateDashboard();
+        showToast(
+          isPausing ? 'User Paused' : 'User Unpaused',
+          `${username} has been ${isPausing ? 'paused' : 'unpaused'}.`,
+          isPausing ? 'warning' : 'success'
+        );
+      } else {
+        showToast('Update Failed', `Failed to ${isPausing ? 'pause' : 'unpause'} user`, 'error');
+      }
+    }
+
+    // Reset User HWID
+    async function resetUserHWID(username) {
+      const user = allUsers.find(u => u.Username === username);
+      if (!user) { showToast('User Not Found', 'Unable to find user', 'error'); return; }
+
+      if (!user.HWID) {
+        showToast('No HWID Set', `User "${username}" has no HWID to reset`, 'warning');
+        return;
+      }
+
+      const ok = await showConfirm({
+        type: 'info',
+        icon: '🔄',
+        title: 'Reset HWID',
+        message: `Reset HWID for <strong>${username}</strong>?<br><br>This will allow the user to bind a new device.`,
+        okText: 'Reset HWID'
+      });
+      if (!ok) return;
+
+      user.HWID = null;
+      const updated = await updateUserInBackend(username, user);
+
+      if (updated) {
+        addActivity({color: 'blue', emoji: '🔄'}, 'HWID Reset', `HWID reset for user ${username}`);
+        if (currentManagingApp) loadAppUsers(currentManagingApp);
+        else loadAllUsers();
+        showToast('HWID Reset Successfully', `"${username}" can now bind a new device`, 'success');
+      } else {
+        showToast('Reset Failed', 'Failed to reset HWID', 'error');
+      }
+    }
+
+    // Update User in Backend
+    async function updateUserInBackend(username, userData) {
+      try {
+        const response = await fetch(`/api/users/${username}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(userData)
+        });
+        
+        const result = await response.json();
+        if (result.success) {
+          // Reload users from backend
+          await loadUsersFromBackend();
+          return true;
+        }
+        return false;
+      } catch (error) {
+        console.error('Error updating user:', error);
+        return false;
+      }
+    }
+
+    // Close Users Modal
+    function closeUsersModal() {
+      document.getElementById('usersListModal').classList.remove('active');
+    }
+
+    // Open Add User Modal
+    function openAddUserModal() {
+      // Check if applications exist
+      if (allApplications.length === 0) {
+        showToast('No Applications', 'Please create an application first before adding users', 'warning');
+        return;
+      }
+      
+      // Populate applications dropdown
+      const appSelect = document.getElementById('newUserApplication');
+      appSelect.innerHTML = '<option value="">-- Select an Application --</option>';
+      
+      allApplications.forEach(app => {
+        const option = document.createElement('option');
+        option.value = app.Name;
+        option.textContent = `${app.Name} (${app.Version})`;
+        appSelect.appendChild(option);
+      });
+      
+      document.getElementById('addUserModal').classList.add('active');
+      document.getElementById('newUserApplication').value = '';
+      document.getElementById('newUsername').value = '';
+      document.getElementById('newPassword').value = '';
+      document.getElementById('newExpiry').value = '';
+    }
+
+    // Close Add User Modal
+    function closeAddUserModal() {
+      document.getElementById('addUserModal').classList.remove('active');
+    }
+
+    // Open Add User Modal from Users tab
+    function openAddUserModalFromUsers() {
+      closeUsersModal();
+      setTimeout(() => {
+        openAddUserModal();
+      }, 300);
+    }
+
+    // Save New User
+    async function saveNewUser() {
+      const application = document.getElementById('newUserApplication').value;
+      const username = document.getElementById('newUsername').value;
+      const password = document.getElementById('newPassword').value;
+      const expiry = document.getElementById('newExpiry').value;
+
+      if (!application || !username || !password || !expiry) {
+        showToast('Missing Information', 'Please fill all required fields', 'error');
+        return;
+      }
+
+      // Check for duplicate username
+      const existingUser = allUsers.find(u => u.Username === username);
+      if (existingUser) {
+        showToast('Username Already Exists', `Username "${username}" is already taken`, 'error');
+        return;
+      }
+
+      // Format expiry date
+      const expiryDate = new Date(expiry);
+      const formattedExpiry = expiryDate.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).replace(/\//g, '-');
+
+      // Create new user
+      const newUser = {
+        Application: application,
+        Username: username,
+        Password: password,
+        Status: "Active",
+        CreatedAt: new Date().toISOString().split('T')[0],
+        Expiry: formattedExpiry,
+        HWID: null
+      };
+
+      // Save to backend
+      const saved = await saveUserToBackend(newUser);
+      
+      if (saved) {
+        // Add activity
+        addActivity({color: 'green', emoji: '✓'}, 'User Created', `New user ${username} was created in ${application}`);
+        
+        // Close modal
+        closeAddUserModal();
+        
+        // Show success toast
+        showToast('User Created Successfully', `User "${username}" has been added to ${application}`, 'success');
+        
+        // If we were managing an app, reopen that modal
+        if (currentManagingApp === application) {
+          setTimeout(() => {
+            manageApplication(currentManagingApp);
+          }, 300);
+        }
+      } else {
+        showToast('Failed to Create User', 'Please try again', 'error');
+      }
+    }
+
+    // ── Custom Confirm Dialog ──────────────────────────────────────────────
+    let _confirmResolve = null;
+
+    function showConfirm({ type = 'danger', icon = '❓', title = 'Are you sure?', message = '', okText = 'Confirm' } = {}) {
+      return new Promise(resolve => {
+        _confirmResolve = resolve;
+        const overlay = document.getElementById('confirmOverlay');
+        const iconEl  = document.getElementById('confirmIcon');
+        const titleEl = document.getElementById('confirmTitle');
+        const msgEl   = document.getElementById('confirmMessage');
+        const okBtn   = document.getElementById('confirmOkBtn');
+        iconEl.textContent  = icon;
+        iconEl.className    = `confirm-icon-wrap ${type}`;
+        titleEl.textContent = title;
+        msgEl.innerHTML     = message;
+        okBtn.textContent   = okText;
+        okBtn.className     = `confirm-ok-btn ${type}`;
+        overlay.classList.add('active');
+      });
+    }
+
+    function confirmResolve(value) {
+      document.getElementById('confirmOverlay').classList.remove('active');
+      if (_confirmResolve) { _confirmResolve(value); _confirmResolve = null; }
+    }
+
+    // Delete User
+    async function deleteUser(username) {
+      const ok = await showConfirm({
+        type: 'danger',
+        icon: '🗑️',
+        title: 'Delete User',
+        message: `Are you sure you want to delete user <strong>${username}</strong>? This action cannot be undone.`,
+        okText: 'Delete'
+      });
+      if (!ok) return;
+
+      const deleted = await deleteUserFromBackend(username);
+      if (deleted) {
+        showToast('User Deleted', `"${username}" has been deleted successfully.`, 'success');
+        addActivity({color: 'red', emoji: '🗑️'}, 'User Deleted', `User ${username} was deleted`);
+        loadAllUsers();
+        updateDashboard();
+      } else {
+        showToast('Delete Failed', 'Could not delete user. Try again.', 'error');
+      }
+    }
+
+    // Update Dashboard
+    function updateDashboard() {
+      updateStats();
+      updateRecentUsers();
+    }
+
+    // Update Stats
+    function updateStats() {
+      const totalUsers = allUsers.length;
+      const activeUsers = allUsers.filter(u => u.Status === 'Active').length;
+      const pausedUsers = allUsers.filter(u => u.Status === 'Paused').length;
+
+      document.getElementById('totalUsers').textContent = totalUsers;
+      document.getElementById('activeUsers').textContent = activeUsers;
+      document.getElementById('pausedUsers').textContent = pausedUsers;
+      document.getElementById('totalApps').textContent = allApplications.length;
+    }
+
+    // Update Recent Users Table
+    function updateRecentUsers() {
+      const tableBody = document.getElementById('recentUsersTable');
+      
+      if (allUsers.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="5" class="empty-state">
+              <div class="empty-state-icon">👥</div>
+              <div class="empty-state-text">No users found</div>
+              <div class="empty-state-subtext">Click "Add User" to get started</div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      // Show last 3 users
+      const recentUsers = allUsers.slice(-3).reverse();
+      
+      tableBody.innerHTML = '';
+      
+      recentUsers.forEach(user => {
+        const initials = user.Username.substring(0, 2).toUpperCase();
+        const statusClass = user.Status === 'Active' ? 'success' : 'danger';
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>
+            <div class="user-cell">
+              <div class="user-avatar-small">${initials}</div>
+              <div class="user-info-cell">
+                <div class="user-name-cell">${user.Username}</div>
+                <div class="user-email-cell">ID: ${user.Username}</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge info">${user.Application || 'N/A'}</span></td>
+          <td><span class="badge ${statusClass}"><span class="status-dot"></span> ${user.Status}</span></td>
+          <td>${user.CreatedAt}</td>
+          <td>${user.Expiry}</td>
+        `;
+        
+        tableBody.appendChild(row);
+      });
+    }
+
+    // Load All Users into Users Modal
+    function loadAllUsers() {
+      const tableBody = document.getElementById('allUsersTable');
+      const totalCountSpan = document.getElementById('totalUsersCount');
+      
+      if (allUsers.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="empty-state">
+              <div class="empty-state-icon">👥</div>
+              <div class="empty-state-text">No users found</div>
+              <div class="empty-state-subtext">Click "Add New User" to create your first user</div>
+            </td>
+          </tr>
+        `;
+        totalCountSpan.textContent = '0';
+        return;
+      }
+
+      tableBody.innerHTML = '';
+      
+      // Sort users by creation date (newest first)
+      const sortedUsers = [...allUsers].reverse();
+      
+      sortedUsers.forEach((user) => {
+        const initials = user.Username.substring(0, 2).toUpperCase();
+        const statusClass = user.Status === 'Active' ? 'success' : 'danger';
+        const hwidBadge = user.HWID ? 
+          '<span class="badge info">Bound</span>' : 
+          '<span class="badge warning">Not Bound</span>';
+        
+        const isPaused = user.Status === 'Paused';
+        const statusIcon = isPaused ? '▶️' : '⏸️';
+        const statusClass2 = isPaused ? 'play' : 'pause';
+        const statusTitle = isPaused ? 'Unpause User' : 'Pause User';
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>
+            <div class="user-cell">
+              <div class="user-avatar-small">${initials}</div>
+              <div class="user-info-cell">
+                <div class="user-name-cell">${user.Username}</div>
+                <div class="user-email-cell">ID: ${user.Username}</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge info">${user.Application || 'N/A'}</span></td>
+          <td><span class="badge ${statusClass}"><span class="status-dot"></span> ${user.Status}</span></td>
+          <td>${user.CreatedAt}</td>
+          <td>${user.Expiry}</td>
+          <td>${hwidBadge}</td>
+          <td>
+            <div class="action-buttons">
+              <button class="icon-btn reset" onclick="resetUserHWID('${user.Username}')" title="Reset HWID">
+                🔄
+              </button>
+              <button class="icon-btn ${statusClass2}" onclick="toggleUserStatus('${user.Username}')" title="${statusTitle}">
+                ${statusIcon}
+              </button>
+              <button class="icon-btn edit" onclick="editUser('${user.Username}')" title="Edit User">
+                📅
+              </button>
+              <button class="icon-btn delete" onclick="deleteUser('${user.Username}')" title="Delete User">
+                🗑️
+              </button>
+            </div>
+          </td>
+        `;
+        
+        tableBody.appendChild(row);
+      });
+      
+      totalCountSpan.textContent = allUsers.length;
+    }
+
+    // Add Activity
+    function addActivity(icon, title, description) {
+      const activityList = document.getElementById('activityList');
+      const newActivity = document.createElement('div');
+      newActivity.className = 'activity-item';
+      newActivity.style.opacity = '0';
+      
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', { 
+        hour: '2-digit', 
+        minute: '2-digit' 
+      });
+      
+      newActivity.innerHTML = `
+        <div class="activity-icon ${icon.color}">${icon.emoji}</div>
+        <div class="activity-content">
+          <div class="activity-title">${title}</div>
+          <div class="activity-description">${description}</div>
+          <div class="activity-time">${timeStr}</div>
+        </div>
+      `;
+      
+      activityList.insertBefore(newActivity, activityList.firstChild);
+      
+      setTimeout(() => {
+        newActivity.style.transition = 'opacity 0.5s';
+        newActivity.style.opacity = '1';
+      }, 100);
+      
+      // Keep only last 6 activities
+      while (activityList.children.length > 6) {
+        activityList.removeChild(activityList.lastChild);
+      }
+    }
+
+    // Close modals when clicking outside
+    window.onclick = function(event) {
+      const addModal = document.getElementById('addUserModal');
+      const usersModal = document.getElementById('usersListModal');
+      const appsModal = document.getElementById('applicationsModal');
+      const createAppModal = document.getElementById('createApplicationModal');
+      const appManagementModal = document.getElementById('appManagementModal');
+      const apiKeyModal = document.getElementById('apiKeyRevealModal');
+      
+      if (event.target === addModal) closeAddUserModal();
+      if (event.target === usersModal) closeUsersModal();
+      if (event.target === appsModal) closeApplicationsModal();
+      if (event.target === createAppModal) closeCreateApplicationModal();
+      if (event.target === appManagementModal) closeAppManagementModal();
+      if (event.target === apiKeyModal) closeApiKeyModal();
+    }
+
+    // ── Growth Chart ─────────────────────────────────────────
+    let growthChart = null;
+
+    const chartDataSets = {
+      '7d': {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        total:  [18, 22, 19, 28, 31, 27, 35],
+        active: [14, 17, 15, 22, 26, 21, 29],
+        paused: [4,  5,  4,  6,  5,  6,  6],
+      },
+      '30d': {
+        labels: ['Jan 19','Jan 22','Jan 25','Jan 28','Feb 1','Feb 4','Feb 7','Feb 10','Feb 13','Feb 16','Feb 17'],
+        total:  [10,14,18,20,22,26,29,31,34,37,35],
+        active: [8, 11,14,16,17,21,23,26,28,30,29],
+        paused: [2, 3, 4, 4, 5, 5, 6, 5, 6, 7, 6],
+      },
+      '90d': {
+        labels: ['Nov','Nov w2','Nov w3','Dec','Dec w2','Dec w3','Jan','Jan w2','Jan w3','Feb'],
+        total:  [4, 7, 10, 13, 16, 20, 24, 28, 32, 35],
+        active: [3, 5,  8, 10, 13, 16, 19, 23, 26, 29],
+        paused: [1, 2,  2,  3,  3,  4,  5,  5,  6,  6],
+      }
+    };
+
+    function updateKPIs(period) {
+      const d = chartDataSets[period];
+      const total = d.total;
+      const peak  = Math.max(...total);
+      const avg   = (total.reduce((a,b) => a+b, 0) / total.length).toFixed(1);
+      const growth = (((total[total.length-1] - total[0]) / Math.max(total[0],1)) * 100).toFixed(1);
+      const newU  = total[total.length-1] - total[0];
+      document.getElementById('kpiPeak').textContent   = peak;
+      document.getElementById('kpiAvg').textContent    = avg;
+      document.getElementById('kpiGrowth').textContent = '+' + growth + '%';
+      document.getElementById('kpiNew').textContent    = '+' + newU;
+    }
+
+    function buildChart(period) {
+      const d = chartDataSets[period];
+      const ctx = document.getElementById('growthChart');
+      if (!ctx) return;
+
+      if (growthChart) { growthChart.destroy(); }
+
+      const gradTotal  = ctx.getContext('2d').createLinearGradient(0,0,0,280);
+      gradTotal.addColorStop(0,   'rgba(220, 38, 38,0.35)');
+      gradTotal.addColorStop(1,   'rgba(220, 38, 38,0)');
+
+      const gradActive = ctx.getContext('2d').createLinearGradient(0,0,0,280);
+      gradActive.addColorStop(0,  'rgba(16,185,129,0.25)');
+      gradActive.addColorStop(1,  'rgba(16,185,129,0)');
+
+      const gradPaused = ctx.getContext('2d').createLinearGradient(0,0,0,280);
+      gradPaused.addColorStop(0,  'rgba(245,158,11,0.20)');
+      gradPaused.addColorStop(1,  'rgba(245,158,11,0)');
+
+      growthChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: d.labels,
+          datasets: [
+            {
+              label: 'Total Users',
+              data: d.total,
+              borderColor: '#dc2626',
+              backgroundColor: gradTotal,
+              borderWidth: 2.5,
+              pointBackgroundColor: '#dc2626',
+              pointBorderColor: '#0a0a0a',
+              pointBorderWidth: 2,
+              pointRadius: 4,
+              pointHoverRadius: 6,
+              fill: true,
+              tension: 0.42,
+            },
+            {
+              label: 'Active',
+              data: d.active,
+              borderColor: '#10b981',
+              backgroundColor: gradActive,
+              borderWidth: 2,
+              pointBackgroundColor: '#10b981',
+              pointBorderColor: '#0a0a0a',
+              pointBorderWidth: 2,
+              pointRadius: 3,
+              pointHoverRadius: 5,
+              fill: true,
+              tension: 0.42,
+            },
+            {
+              label: 'Paused',
+              data: d.paused,
+              borderColor: '#f59e0b',
+              backgroundColor: gradPaused,
+              borderWidth: 2,
+              pointBackgroundColor: '#f59e0b',
+              pointBorderColor: '#0a0a0a',
+              pointBorderWidth: 2,
+              pointRadius: 3,
+              pointHoverRadius: 5,
+              fill: true,
+              tension: 0.42,
+              borderDash: [5, 3],
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 700, easing: 'easeInOutQuart' },
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(20, 20, 20,0.95)',
+              borderColor: 'rgba(220, 38, 38,0.35)',
+              borderWidth: 1,
+              padding: 12,
+              titleColor: '#e2e8f0',
+              bodyColor: '#94a3b8',
+              titleFont: { size: 13, weight: '700' },
+              bodyFont:  { size: 12 },
+              callbacks: {
+                label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y} users`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(220, 38, 38,0.07)', drawBorder: false },
+              ticks: { color: '#64748b', font: { size: 11, weight: '600' } },
+              border: { display: false }
+            },
+            y: {
+              grid: { color: 'rgba(220, 38, 38,0.07)', drawBorder: false },
+              ticks: { color: '#64748b', font: { size: 11 }, stepSize: 5 },
+              border: { display: false },
+              beginAtZero: true,
+            }
+          }
+        }
+      });
+
+      updateKPIs(period);
+    }
+
+    function switchChartPeriod(period, btn) {
+      document.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      buildChart(period);
+    }
+
+    // Init chart after DOM loads
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(() => buildChart('7d'), 200);
+    });
+
+
+
+  </script>
+</body>
+</html>
