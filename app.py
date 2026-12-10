@@ -201,15 +201,17 @@ def home():
 @app.route('/login', methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        username = request.form.get("username")
-        password = request.form.get("password")
-        
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "").strip()
+
+        print("LOGIN DEBUG:", repr(username), repr(password), dict(request.form))
+
         if username == "admin" and password == "1234":
             session['user'] = username
             return redirect("/")
-        
+
         return "Invalid login"
-    
+
     return render_template("login.html")
 
 
